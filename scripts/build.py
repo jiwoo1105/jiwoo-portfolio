@@ -115,7 +115,7 @@ def render(lang, slug=None):
             return f'<figure class="{cls}"><div>{result}</div><figcaption>{caption}</figcaption></figure>'
         cls='health-preview' if p.get('visual') in ('health','tracking') else 'still-preview danzzan-still' if len(p.get('images',[]))>=2 else 'still-preview fish-preview' if p.get('images') else 'mesh-preview'
         if cover:
-            return f'<figure class="project-visual motion-cover-figure"><div class="preview-media motion-cover">{result}</div><figcaption><span>{L("같은 선수, 같은 6초의 실제 출력","One player, six seconds of actual outputs")}</span><a href="projects/{p["slug"]}.html#demo">{L("단계별 시연","Explore the stages")} <span aria-hidden="true">↗</span></a></figcaption></figure>'
+            return f'<figure class="project-visual motion-cover-figure"><div class="preview-media motion-cover">{result}</div><figcaption><span>{L("선수 추적 · SMPL 복원 · G1 재생","Tracking · SMPL reconstruction · G1 replay")}</span><a href="projects/{p["slug"]}.html#demo">{L("단계별 시연","Explore the stages")} <span aria-hidden="true">↗</span></a></figcaption><a class="robot-preview-link" href="projects/{p["slug"]}.html#simulation"><img src="{asset}motion/g1-replay.jpg" alt="{L("MuJoCo에서 관절 목표를 재생하는 Unitree G1","Unitree G1 playing joint targets in MuJoCo")}" width="96" height="64" loading="lazy"><span>{L("로봇 시뮬레이션","Robot simulation")}<small>Unitree G1 · MuJoCo</small></span><span aria-hidden="true">↗</span></a></figure>'
         return f'<figure class="project-visual"><div class="preview-media {cls}">{result}</div><figcaption>{caption}</figcaption></figure>'
 
     def facts(p, compact=False, card=False):
@@ -131,7 +131,7 @@ def render(lang, slug=None):
 
     def showcase(p):
         demo=p['showcase']; stages=demo['stages']; first=stages[0]
-        result=f'<section id="demo" class="motion-showcase section-wrap" data-motion-showcase aria-labelledby="demo-heading"><div class="motion-heading"><div><span class="eyebrow">VIDEO → MOTION DATA</span><h2 id="demo-heading">{t(demo["title"])}</h2></div><p>{L("같은 선수 · 같은 6초 · 실제 모델 출력","One player · The same 6 seconds · Actual model outputs")}</p></div>'
+        result=f'<section id="demo" class="motion-showcase section-wrap" data-motion-showcase aria-labelledby="demo-heading"><div class="motion-heading"><div><span class="eyebrow">VIDEO → MOTION DATA</span><h2 id="demo-heading">{t(demo["title"])}</h2></div><p>{L("같은 선수 · 단계별 실제 출력","One player · Actual outputs by stage")}</p></div>'
         result+=f'<div class="motion-stages" role="group" aria-label="{L("시연 단계 선택","Choose a demo stage")}" hidden>'
         for i,s in enumerate(stages):
             result+=f'<button type="button" aria-pressed="{str(i==0).lower()}" aria-controls="motion-player" data-stage data-src="{asset}{s["video"]}" data-poster="{asset}{s["poster"]}" data-title="{esc(t(s["title"]))}" data-description="{esc(t(s["description"]))}"><span>{"↔" if i==0 else f"{i:02d}"}</span>{t(s["label"])}</button>'

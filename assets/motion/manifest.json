@@ -28,7 +28,8 @@
       438
     ],
     "outputs": "Existing PHALP / HMR 2.0 outputs; no new model inference for the web edit",
-    "replay": "Actual saved SMPL vertices in MuJoCo, fixed root; kinematic visualization without collisions, balance control, or recovered world translation"
+    "replay": "Actual saved SMPL vertices in MuJoCo, fixed root; kinematic visualization without collisions, balance control, or recovered world translation",
+    "g1_replay": "GMR-retargeted Unitree G1 29-joint kinematic reference playback in MuJoCo"
   },
   "files": {
     "compare.mp4": {
@@ -82,6 +83,14 @@
     "cover.mp4": {
       "sha256": "b586a32c708b885b33eebd79f0752f97eef40cf66c6094491f37325ad7528fa6",
       "bytes": 1346218,
+      "width": 960,
+      "height": 720,
+      "frames": 360,
+      "fps": 60
+    },
+    "g1-replay.mp4": {
+      "sha256": "bba7208dc28c38551ceab4be7cad7eb773fae38f14cfd25603c71e14bfea90b5",
+      "bytes": 1238574,
       "width": 960,
       "height": 720,
       "frames": 360,
