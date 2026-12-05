@@ -202,8 +202,8 @@ def render(lang, slug=None):
             ('2026-11-27',L('팀 수상','Team award'),L('단짠 · 최우수상','Danzzan · Top Excellence Award'),
              L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
              'projects/danzzan.html',L('프로젝트 보기','View project'),False),
-            (None,L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA 바이브 부트캠프 1기','Pre-SKALA Vibe Bootcamp — Cohort 1'),
-             L('AI 에이전트 교육 이수 및 우수교육생 선정','Completed AI agent training and selected as an outstanding participant'),
+            ('2026-10-21 ~ 2026-11-11',L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA 부트캠프 1기 우수교육생','Pre-SKALA Bootcamp — Cohort 1 Outstanding Participant'),
+             L('SK AX가 운영하는 온라인 AI 부트캠프에서 AI 에이전트 개발 교육을 이수하고 우수교육생으로 선정','Completed AI agent development training in SK AX’s online AI bootcamp and was selected as an outstanding participant'),
              None,None,False),
             ('2026-08-22',L('팀 수상','Team award'),L('Conquer Health · 벤치마크상','Conquer Health · Benchmark Award'),
              L('루닛 · AIM 팀 · HealthBench 최종 평가 14개 팀 중 1위','Lunit · Team AIM · 1st of 14 teams in the final HealthBench-based evaluation'),
@@ -223,15 +223,15 @@ def render(lang, slug=None):
                 attrs=' target="_blank" rel="noopener noreferrer"' if new_tab else ''
                 action=f'<a href="{url}"{attrs} aria-label="{esc(name)} · {action_label}">{action_label} <span aria-hidden="true">↗</span></a>' if url else ''
                 date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
+                if date and ' ~ ' in date:
+                    start,end=date.split(' ~ ')
+                    date_markup=f'<span class="credential-period">{L("교육 기간","Training period")}</span><time datetime="{start}">{start.replace("-",".")}</time><span>–</span><time datetime="{end}">{end.replace("-",".")}</time>'
                 title=name
                 description=issuer
                 if group_id=='awards':
                     project_name,award=name.rsplit(' · ',1)
                     title=award
                     description=f'<span class="credential-project">{project_name}</span>{issuer}'
-                elif group_id=='education' and not date:
-                    title=name+f'<span class="education-honor">{L("Pre-SKALA 우수교육생", "Pre-SKALA Outstanding Participant")}</span>'
-                    description=issuer
                 body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4>{title}</h4><p>{description}</p></div>{action}</article>'
             body+='</section>'
         body+=f'''</div></section><section class="contact contact-refresh section-wrap" id="contact" aria-labelledby="contact-title">
