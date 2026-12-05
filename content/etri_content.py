@@ -34,52 +34,98 @@ PROJECT = {'slug': 'etri-music',
              'en': 'Video + SMPL mesh + motion NPZ + annotation JSON'},
             False)],
  'sections': [{'id': 'problem',
-               'label': {'ko': '프로젝트와 나의 역할', 'en': 'Project & contribution'},
-               'title': {'ko': '영상 파일을, 다시 활용할 수 있는 모션 데이터로.',
-                         'en': 'From video files to reusable motion data.'},
-               'paragraphs': [{'ko': '공연 영상에는 여러 사람의 움직임이 담겨 있지만, 그대로는 모션 학습용 데이터로 사용하기 어렵습니다. 공연 구간을 찾고 사람별 '
-                                     '자세를 연결한 뒤, 누락과 떨림을 처리하고 사용할 클립을 골라 설명까지 붙이는 과정이 필요합니다.',
-                               'en': 'Performance footage contains rich human motion, but it is not '
-                                     'immediately usable as motion-learning data. It needs interval '
-                                     'detection, identity-aware pose tracking, gap handling, smoothing, clip '
-                                     'selection and descriptions.'},
-                              {'ko': 'ETRI 연구과제에서 모션 처리와 데이터셋 구축 파이프라인을 구현하고, 중간 출력부터 최종 영상과 JSON까지 대응 관계를 '
-                                     '검수했습니다. 시연은 DMZ의 G010 구간을 중심으로 각 단계의 실제 결과를 보여줍니다.',
-                               'en': 'In this ETRI research project, I implemented motion processing and '
-                                     'dataset construction and checked correspondence from intermediate '
-                                     'outputs to final video and JSON. The demo presents actual stage '
-                                     'outputs, focusing on DMZ segment G010.'}]},
-              {'id': 'quality',
-               'label': {'ko': '처리와 검증', 'en': 'Processing & validation'},
-               'title': {'ko': '결과가 생성됐는지뿐 아니라, 서로 맞는지도 확인합니다.',
-                         'en': 'Check correspondence, not just whether files exist.'},
-               'paragraphs': [{'ko': '누락 모션 보완은 같은 인물의 관측 사이에서 적용 조건을 확인합니다. ID가 바뀐 인물을 무조건 합치거나, 긴 가림을 모두 '
-                                     '복원하는 방식으로 다루지 않습니다.',
-                               'en': 'Motion completion checks conditions between observations of the same '
-                                     'identity. It does not indiscriminately merge changed IDs or '
-                                     'reconstruct every long occlusion.'},
-                              {'ko': '클립을 선택한 뒤 영상 길이와 프레임 수, 모션 배열, 인원수, JSON의 파일 참조를 대조합니다. FSR은 발 미끄러짐을, '
-                                     'Jerk는 움직임의 급격한 변화를 점검하는 데 사용했습니다. 지면 추정 표본이 부족한 FSR은 평가 불가 사유를 남깁니다.',
-                               'en': 'After selection, video duration and frame counts are checked against '
-                                     'motion arrays, performer counts and JSON file references. FSR examines '
-                                     'foot sliding, while Jerk examines abrupt changes in motion. FSR '
-                                     'records an unavailable reason when ground-estimation samples are '
-                                     'insufficient.'}],
-               'note': {'ko': '위 6단계는 기능을 이해하기 위한 구성입니다. 실제 처리에서는 누락 보완, 클립 선택, 스무딩 등을 실행 경로에 맞춰 연결합니다.',
-                        'en': 'The six stages explain the functions. The execution path connects gap '
-                              'completion, clip selection and smoothing in their implementation order.'}},
-              {'id': 'full-demo',
-               'label': {'ko': '전체 시연 영상', 'en': 'Full demonstration'},
-               'title': {'ko': '명령어부터 단계별 결과 파일까지.', 'en': 'From the command line to stage outputs.'},
-               'paragraphs': [{'ko': '터미널 명령어와 폴더에서 파일을 여는 장면, G010의 선택 클립과 JSON 확인 과정을 담은 전체 데모입니다. 필요한 단계는 '
-                                     '위의 짧은 영상으로 먼저 살펴볼 수 있습니다.',
-                               'en': 'The complete demo shows the terminal command, opening stage-output '
-                                     'files, selected G010 clips and JSON inspection. Use the shorter videos '
-                                     'above to explore individual stages first.'}],
-               'video': 'etri/full-demo.mp4',
-               'poster': 'etri/overview.jpg',
-               'caption': {'ko': '전체 데모 · 약 5분 49초 · 무음',
-                           'en': 'Full demo · approximately 5 min 49 sec · silent'}}],
+  'label': {'ko': '프로젝트 소개', 'en': 'Project overview'},
+  'title': {'ko': '긴 공연 영상에서 학습에 사용할 모션 데이터셋을 구축했습니다.',
+            'en': 'Building motion datasets from long performance videos.'},
+  'paragraphs': [{'ko': 'ETRI 연구과제로 DMZ 공연 영상과 유튜브 공연 영상 5편을 처리했습니다. 긴 영상에서 공연을 찾고, 공연자의 자세를 추적한 뒤, 모션을 정제하고 '
+                        '클립별 설명을 붙여 데이터셋으로 묶는 작업입니다.',
+                  'en': 'This ETRI research project processed DMZ concert footage and five YouTube '
+                        'performance videos, connecting performance detection, pose tracking, motion '
+                        'refinement and clip annotations.'},
+                 {'ko': '전체 파이프라인을 구현하고 각 단계의 출력을 연결했습니다. 최종 결과는 원본 클립, SMPL 메쉬 영상, 모션 NPZ, 어노테이션 JSON으로 '
+                        '구성하며, 아래 영상에서 G010 구간의 실제 처리 결과를 확인할 수 있습니다.',
+                  'en': 'I implemented the end-to-end pipeline and connected its outputs. Each final clip '
+                        'contains source video, a SMPL mesh video, motion NPZ and annotation JSON. The stage '
+                        'viewer shows actual outputs from G010.'}]},
+ {'id': 'grounding-challenge',
+  'label': {'ko': '난제 1 · 공연 단위 그라운딩', 'en': 'Challenge 1 · Performance-level grounding'},
+  'title': {'ko': '음악이 들리는 구간을 하나의 공연으로 정리하려면?',
+            'en': 'How do music intervals become performance intervals?'},
+  'paragraphs': [{'ko': '먼저 오디오에서 음악으로 분류된 구간을 후보로 만들고 길이 조건을 적용했습니다. 가까운 후보를 합쳐 짧게 나뉜 검출 구간을 후속 판정에 사용할 수 '
+                        '있게 정리했습니다.',
+                  'en': 'Music-labeled audio intervals become candidates, with duration filtering and '
+                        'nearby-interval merging before visual review.'},
+                 {'ko': '음악만으로 공연 여부를 확정하지 않고, 후보 구간에서 뽑은 프레임을 공연 무대와 비공연 장면 설명에 비교했습니다. 무대로 판정된 프레임이 과반인 '
+                        '후보를 남기고, 가까운 유효 구간을 다시 합쳐 공연 구간을 구성했습니다.',
+                  'en': 'Sampled frames are compared against stage and non-stage descriptions. Candidates '
+                        'with a majority of stage votes are retained, then nearby valid intervals are '
+                        'merged.'},
+                 {'ko': '이렇게 얻은 공연 구간에 G001과 같은 식별자를 부여해 이후 추적과 클립 생성의 기준으로 사용했습니다. 시연의 시간축에는 DMZ에서 검출된 16개 '
+                        '구간을 표시했습니다.',
+                  'en': 'Performance IDs such as G001 provide a reference for tracking and clip creation. '
+                        'The demo timeline displays 16 detected DMZ intervals.'}],
+  'challenge': {'ko': '음악 검출의 시작과 끝이 실제 공연의 시작과 끝을 그대로 보장하지 않습니다. 검출 구간이 나뉘거나, 음악이 있어도 공연 장면이 아닌 후보가 포함될 수 '
+                      '있습니다.',
+                'en': 'Music boundaries do not necessarily match performance boundaries. Detections can '
+                      'fragment, and music can occur outside a performance scene.'},
+  'decision': {'ko': '오디오로 후보를 좁히고 영상으로 무대 여부를 확인한 뒤 시간적으로 가까운 결과를 묶는 방식으로, 공연 단위의 입력 구간을 만들었습니다.',
+               'en': 'Audio narrows the candidates, visual checks determine stage presence, and temporal '
+                     'merging produces performance-level inputs.'}},
+ {'id': 'motion-challenge',
+  'label': {'ko': '난제 2 · 모션의 연속성과 품질', 'en': 'Challenge 2 · Motion continuity'},
+  'title': {'ko': '사람이 가려지거나 자세가 떨릴 때, 어디까지 보완할까?',
+            'en': 'How far should missing or jittery motion be corrected?'},
+  'paragraphs': [{'ko': '같은 인물의 관측 사이에서 조건을 만족하는 짧은 누락을 보완했습니다. 긴 가림이나 다른 사람으로 바뀐 ID를 무조건 이어 붙이지 않도록 적용 범위를 '
+                        '제한했습니다.',
+                  'en': 'Short gaps are filled only when conditions between observations of the same '
+                        'identity are satisfied. Long occlusions and changed identities are not '
+                        'indiscriminately joined.'},
+                 {'ko': '유효한 인물과 모션이 이어지는 구간을 기준으로 클립을 선택하고 스무딩을 적용했습니다. 메쉬 전후 비교와 Jerk를 통해 시간에 따른 급격한 변화가 '
+                        '남는지 확인했습니다.',
+                  'en': 'Clips are selected using valid tracks and motion continuity, then smoothed. Mesh '
+                        'comparisons and Jerk help inspect abrupt temporal changes.'}],
+  'challenge': {'ko': '여러 사람이 겹치는 공연에서는 포즈가 일시적으로 누락되거나 흔들립니다. 모든 누락을 채우면 잘못된 모션까지 데이터에 포함될 수 있습니다.',
+                'en': 'Overlapping performers cause gaps and jitter. Filling every gap can introduce '
+                      'incorrect motion.'},
+  'decision': {'ko': '확보량만 늘리기보다 보완 가능한 구간을 제한하고, 최종 클립 단위로 결과를 검수했습니다.',
+               'en': 'Completion is constrained to eligible gaps, and results are reviewed at the final-clip '
+                     'level.'}},
+ {'id': 'quality',
+  'label': {'ko': '난제 3 · 결과물 사이의 일관성', 'en': 'Challenge 3 · Output consistency'},
+  'title': {'ko': '영상과 모션, 설명이 같은 클립을 가리키게 만들기.', 'en': 'Keeping video, motion and captions aligned.'},
+  'paragraphs': [{'ko': '공연 단위의 장르와 성별 구성에 클립 단위의 SMPL 인원수를 연결했습니다. 공연 전체의 인원수와 최종 클립에 포함된 모션 인원수를 구분해 JSON과 '
+                        '캡션을 구성했습니다.',
+                  'en': 'Performance-level genre and gender labels are combined with clip-level SMPL '
+                        'performer counts, distinguishing the whole performance from tracks included in a '
+                        'selected clip.'},
+                 {'ko': '영상 길이와 프레임 수, 모션 배열, 인원수, JSON의 파일 참조를 대조했습니다. FSR 계산에 필요한 지면 추정 표본이 부족하면 임의의 점수를 '
+                        '만들지 않고 평가 불가 사유를 남겼습니다.',
+                  'en': 'Video duration, frame counts, motion arrays, performer counts and JSON file '
+                        'references are cross-checked. FSR records an unavailable reason when '
+                        'ground-estimation samples are insufficient.'}],
+  'challenge': {'ko': '각 단계의 파일이 생성돼도 시간 범위나 인원수가 다르면 하나의 학습 샘플로 사용할 수 없습니다.',
+                'en': 'Files can exist yet disagree on timing or performer count, making them unsuitable as '
+                      'one training sample.'},
+  'decision': {'ko': '파일 생성 성공과 데이터 유효성을 구분하고, 최종 묶음의 대응 관계와 평가 가능 여부까지 검증했습니다.',
+               'en': 'File creation is separated from data validity, with correspondence and metric '
+                     'availability checked at delivery.'}},
+ {'id': 'learning',
+  'label': {'ko': '결과와 배운 점', 'en': 'Results & learning'},
+  'title': {'ko': '모델을 연결하는 것에서, 사용할 수 있는 데이터를 만드는 것으로.',
+            'en': 'From connecting models to producing usable data.'},
+  'paragraphs': [{'ko': '공연 구간 탐색부터 모션 처리, 어노테이션과 최종 데이터셋 묶음까지 연결했습니다. 각 단계의 중간 결과와 최종 JSON을 함께 확인할 수 있는 시연도 '
+                        '제작했습니다.',
+                  'en': 'The pipeline connects performance grounding, motion processing, annotation and '
+                        'dataset packaging, with a demonstration of intermediate outputs and final JSON.'},
+                 {'ko': '이 과정에서 중요한 것은 단계별 모델 출력뿐 아니라 다음 단계로 넘길 기준이라는 점을 배웠습니다. 음악 검출과 공연 구간, 화면 속 인원과 클립의 '
+                        'SMPL 인원처럼 서로 다른 단위를 먼저 정의해야 결과를 일관되게 연결할 수 있었습니다.',
+                  'en': 'A key lesson was that handoff criteria matter as much as individual model outputs. '
+                        'Distinguishing music intervals from performances and visible people from clip-level '
+                        'SMPL tracks made the outputs consistent.'},
+                 {'ko': '또한 데이터 확보량과 품질을 함께 봐야 했습니다. 무조건 보완하거나 평가 수치를 채우기보다 제외 조건과 평가 불가 사유를 명시하는 것이 결과를 '
+                        '검토하고 다시 사용할 수 있게 만드는 데 중요했습니다.',
+                  'en': 'Dataset yield must be considered alongside quality. Explicit exclusion criteria and '
+                        'unavailable-metric reasons make results reviewable and reusable.'}]}],
  'links': [({'ko': '파이프라인 코드와 실행 안내', 'en': 'Pipeline code and setup'},
             'https://github.com/jiwoo1105/ETRI_music')],
  'review_note': {'ko': '2026.12.06 구성 · G010의 실제 출력과 최종 어노테이션을 웹용으로 편집했습니다.',

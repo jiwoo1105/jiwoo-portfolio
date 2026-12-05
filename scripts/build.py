@@ -267,7 +267,7 @@ def render(lang, slug=None):
         if p.get('affiliation'):
             body+=f'<div class="case-affiliation section-wrap">{affiliation(p)}</div>'
         if p.get('etri'):
-            body+=render_etri(lang, asset, etri.STAGES, ROOT)
+            pass
         elif p.get('aligner'):
             body+=render_aligner(lang, asset, aligner.STAGES)
             body+=f'<div class="motion-facts section-wrap"><div class="case-summary-panel"><h2>{L("프로젝트 한눈에 보기","At a glance")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
@@ -304,6 +304,8 @@ def render(lang, slug=None):
             if s.get('image'):body+=f'<figure class="evidence-figure {s.get("image_class", "")}"><img src="{asset}{s.get("image_en", s["image"]) if lang=="en" else s["image"]}" alt="{esc(t(s["image_alt"]))}" loading="lazy"><figcaption>{t(s["image_alt"])}</figcaption></figure>'
             if s.get('note'):body+=f'<p class="case-note">{t(s["note"])}</p>'
             body+='</div></section>'
+            if p.get('etri') and s['id']=='problem':
+                body+=render_etri(lang, asset, etri.STAGES, ROOT)
         body+=f'<section class="case-block" id="sources"><h2>{L("코드와 근거","Code & evidence")}</h2><div class="case-text"><h3>{L("구현과 판단의 근거를 함께 남깁니다.","The implementation and the evidence behind it.")}</h3><p>{p["stack"]}</p><div class="case-links">'+''.join(external(label,url) for label,url in p['links'])+f'</div><p class="source-note">{t(p["review_note"]) if p.get("review_note") else L("2026.11.03 검토 · 개인 기여와 팀 성과, 완료한 실험과 진행 중인 연구를 구분했습니다.","Reviewed 3 November 2026 · Personal contributions, team outcomes, completed experiments, and ongoing research are distinguished.")}</p></div></section></div></div>'
         next_p=PROJECTS[(PROJECTS.index(p)+1)%len(PROJECTS)]
         body+=f'<section class="next-project section-wrap"><a href="{next_p["slug"]}.html"><span>{L("다음 프로젝트","Next project")}</span><h2>{t(next_p["title"])}</h2></a><a href="{next_p["slug"]}.html" aria-label="{esc(t(next_p["title"]))}">↗</a></section>'
