@@ -2,6 +2,7 @@
 
 PROJECT = {'slug': 'etri-music',
  'etri': True,
+ 'card_title': {'ko': '비정형 동영상 기반 모션 데이터셋 구축', 'en': 'Motion Dataset Construction from Unstructured Video'},
  'title': {'ko': '비정형 동영상 기반 생성형 모션 학습 데이터셋 전처리 및 자동 어노테이션 파이프라인 구축', 'en': 'Preprocessing and Automatic Annotation Pipeline for Generative Motion Training Datasets from Unstructured Video'},
  'category': {'ko': '영상 이해와 데이터 구축', 'en': 'Video understanding & dataset construction'},
  'team': {'ko': 'AIV Lab · 공연 모션 데이터 연구', 'en': 'AIV Lab · Performance motion research'},
