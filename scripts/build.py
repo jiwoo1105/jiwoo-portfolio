@@ -250,7 +250,8 @@ def render(lang, slug=None):
                 if group_id=='awards':
                     project_name,award=name.rsplit(' · ',1)
                     title=f'{trophy()}<span>{award}</span>'
-                    description=f'<span class="credential-project">{project_name}</span>{issuer}'
+                    organizer,separator,event=issuer.partition(' · ')
+                    description=f'<span class="credential-project">{project_name}</span><strong class="credential-organizer">{organizer}</strong><span class="credential-event">{event}</span>'
                 body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4 class="{"award-heading" if group_id=="awards" else ""}">{title}</h4><p>{description}</p></div>{action}</article>'
             body+='</section>'
         body+=f'''</div></section><section class="contact contact-refresh section-wrap" id="contact" aria-labelledby="contact-title">

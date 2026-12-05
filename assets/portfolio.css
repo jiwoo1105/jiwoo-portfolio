@@ -469,3 +469,6 @@ body:has(.field-video-dialog[open]){overflow:hidden}
 .capstone-badge .award-emblem{color:var(--award-ink)}.award-badge-copy{display:flex;flex-direction:column;gap:3px}.capstone-badge .award-badge-copy strong{color:var(--award-ink);font-size:18px;font-weight:700;line-height:1.3}.award-badge-copy small{font-size:11px;line-height:1.5;color:var(--body-copy)}
 .credential-entry .award-heading{display:flex;align-items:center;gap:15px;color:var(--award-ink)}.award-heading .award-emblem{width:48px;height:48px}
 @media(max-width:700px){.capstone-badge{max-width:100%;padding:10px 13px 10px 10px}.capstone-badge .award-badge-copy strong{font-size:17px}.credential-entry .award-heading{gap:12px}}
+
+/* Keep the awarding institution legible alongside the award. */
+.award-badge-copy small{font-size:14px;font-weight:650;color:var(--ink);line-height:1.5}.award-badge-copy{gap:5px}.credential-organizer{display:block;font-size:17px;font-weight:650;color:var(--ink);margin-top:10px}.credential-event{display:block;color:var(--body-copy);font-size:14px;margin-top:2px}@media(max-width:700px){.award-badge-copy small{font-size:13px}.credential-organizer{font-size:16px}}
