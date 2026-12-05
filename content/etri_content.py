@@ -12,9 +12,8 @@ PROJECT = {'slug': 'etri-music',
  'desc': {'ko': 'ETRI 연구과제: 공연 구간 탐색부터 인물 추적, 모션 보완, 클립 선택과 어노테이션까지 실제 영상으로 보는 데이터셋 구축 과정.',
           'en': 'An ETRI research project: explore performance grounding, tracking, motion refinement, clip '
                 'selection and annotation through actual video outputs.'},
- 'role': {'ko': '모션 처리와 데이터셋 구축 파이프라인 구현, 결과 검수 및 시연 제작',
-          'en': 'Motion-processing and dataset pipeline implementation, output validation and demo '
-                'production'},
+ 'role': {'ko': '전체 파이프라인 구현',
+          'en': 'End-to-end pipeline implementation'},
  'context': {'ko': 'AIV Lab / ETRI 연구과제', 'en': 'AIV Lab / ETRI research project'},
  'affiliation': {'logo': 'brands/etri.svg',
                  'alt': 'ETRI 한국전자통신연구원',
