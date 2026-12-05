@@ -49,3 +49,17 @@
 /* The overview has its own 16:9 frame; don't inherit the square illustration grid. */
 .home #etri-music .project-visual{display:block;aspect-ratio:auto;align-self:center;background:none}
 .home #etri-music .project-visual figcaption{text-align:left;margin-top:12px}
+
+/* Stage viewer: same compact navigation pattern as the robot project. */
+.etri-tabs-ready .etri-pipeline{margin-bottom:0}
+.etri-tabs-ready .etri-flow{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:28px}
+.etri-tabs-ready .etri-flow a{padding:20px 12px;justify-content:center;text-align:center;gap:6px}
+.etri-tabs-ready .etri-flow strong{font-size:15px}
+.etri-tabs-ready .etri-flow a>span:not(.etri-step-number){display:none}
+.etri-tabs-ready .etri-flow a[aria-selected="true"]{background:var(--blue);color:var(--paper)}
+.etri-tabs-ready .etri-flow a[aria-selected="true"] .etri-step-number{color:inherit}
+.etri-tabs-ready .etri-stage{border:1px solid var(--line);border-top:0;padding:28px;margin-bottom:64px}
+.etri-tabs-ready .etri-stage[hidden]{display:none}
+.etri-tabs-ready .etri-media-grid{margin-left:0;max-width:none}
+.etri-tabs-ready .etri-stage-heading{margin-bottom:24px}
+@media(max-width:800px){.etri-tabs-ready .etri-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.etri-tabs-ready .etri-stage{padding:20px}.etri-tabs-ready .etri-flow strong{font-size:13px}}
