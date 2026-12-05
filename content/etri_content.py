@@ -85,43 +85,40 @@ PROJECT = {'slug': 'etri-music',
                     'inaVAMOS narrows the search to music intervals, while SigLIP2 checks for performance '
                     'scenes rather than relying on sound alone.'}},
  {'id': 'motion-challenge',
-  'label': {'ko': '난제 2 · 모션의 연속성과 품질', 'en': 'Challenge 2 · Motion continuity'},
-  'title': {'ko': '사람이 가려지거나 자세가 떨릴 때, 어디까지 보완할까?',
-            'en': 'How far should missing or jittery motion be corrected?'},
-  'paragraphs': [{'ko': '같은 인물의 관측 사이에서 조건을 만족하는 짧은 누락을 보완했습니다. 긴 가림이나 다른 사람으로 바뀐 ID를 무조건 이어 붙이지 않도록 적용 범위를 '
-                        '제한했습니다.',
-                  'en': 'Short gaps are filled only when conditions between observations of the same '
-                        'identity are satisfied. Long occlusions and changed identities are not '
-                        'indiscriminately joined.'},
-                 {'ko': '유효한 인물과 모션이 이어지는 구간을 기준으로 클립을 선택하고 스무딩을 적용했습니다. 메쉬 전후 비교와 Jerk를 통해 시간에 따른 급격한 변화가 '
-                        '남는지 확인했습니다.',
-                  'en': 'Clips are selected using valid tracks and motion continuity, then smoothed. Mesh '
-                        'comparisons and Jerk help inspect abrupt temporal changes.'}],
-  'challenge': {'ko': '여러 사람이 겹치는 공연에서는 포즈가 일시적으로 누락되거나 흔들립니다. 모든 누락을 채우면 잘못된 모션까지 데이터에 포함될 수 있습니다.',
-                'en': 'Overlapping performers cause gaps and jitter. Filling every gap can introduce '
-                      'incorrect motion.'},
-  'decision': {'ko': '확보량만 늘리기보다 보완 가능한 구간을 제한하고, 최종 클립 단위로 결과를 검수했습니다.',
-               'en': 'Completion is constrained to eligible gaps, and results are reviewed at the final-clip '
-                     'level.'}},
- {'id': 'quality',
-  'label': {'ko': '난제 3 · 결과물 사이의 일관성', 'en': 'Challenge 3 · Output consistency'},
-  'title': {'ko': '영상과 모션, 설명이 같은 클립을 가리키게 만들기.', 'en': 'Keeping video, motion and captions aligned.'},
-  'paragraphs': [{'ko': '공연 단위의 장르와 성별 구성에 클립 단위의 SMPL 인원수를 연결했습니다. 공연 전체의 인원수와 최종 클립에 포함된 모션 인원수를 구분해 JSON과 '
-                        '캡션을 구성했습니다.',
-                  'en': 'Performance-level genre and gender labels are combined with clip-level SMPL '
-                        'performer counts, distinguishing the whole performance from tracks included in a '
-                        'selected clip.'},
-                 {'ko': '영상 길이와 프레임 수, 모션 배열, 인원수, JSON의 파일 참조를 대조했습니다. FSR 계산에 필요한 지면 추정 표본이 부족하면 임의의 점수를 '
-                        '만들지 않고 평가 불가 사유를 남겼습니다.',
-                  'en': 'Video duration, frame counts, motion arrays, performer counts and JSON file '
-                        'references are cross-checked. FSR records an unavailable reason when '
-                        'ground-estimation samples are insufficient.'}],
-  'challenge': {'ko': '각 단계의 파일이 생성돼도 시간 범위나 인원수가 다르면 하나의 학습 샘플로 사용할 수 없습니다.',
-                'en': 'Files can exist yet disagree on timing or performer count, making them unsuitable as '
-                      'one training sample.'},
-  'decision': {'ko': '파일 생성 성공과 데이터 유효성을 구분하고, 최종 묶음의 대응 관계와 평가 가능 여부까지 검증했습니다.',
-               'en': 'File creation is separated from data validity, with correspondence and metric '
-                     'availability checked at delivery.'}},
+ 'label': {'ko': '난제 2 · 모션의 연속성과 품질', 'en': 'Challenge 2 · Motion continuity'},
+ 'title': {'ko': '사람이 가려지거나 자세가 떨릴 때, 어디까지 보완할까?',
+           'en': 'How far should missing or jittery motion be corrected?'},
+ 'paragraphs': [{'ko': '① PHALP와 HMR 2.0으로 사람별 자세 연결 — PHALP가 프레임 사이의 인물을 추적해 ID를 유지하고, HMR 2.0이 영상 속 사람의 3D '
+                       '자세와 체형을 추정합니다. 결과는 SMPL 인체 모델의 파라미터로 다뤄, 같은 사람의 움직임을 시간 순서대로 연결했습니다.',
+                 'en': '1. Connect person-level poses with PHALP and HMR 2.0 — PHALP associates people '
+                       'across frames, while HMR 2.0 estimates 3D pose and body shape. SMPL parameters '
+                       'represent each person’s motion over time.'},
+                {'ko': '② 짧은 누락은 SLERP로 보완 — 누락 전후가 같은 인물인지, 자세나 위치가 크게 바뀌지 않았는지 확인한 뒤 보완 가능한 구간만 선택했습니다. 관절 '
+                       '회전은 SLERP라는 회전 보간으로 앞뒤 자세를 연결하고, 렌더링 카메라 값은 선형 보간했습니다. 장면 전환이나 긴 누락은 보완 대상에서 제외했습니다.',
+                 'en': '2. Fill eligible short gaps with SLERP — Identity, pose and position changes are '
+                       'checked before completion. SLERP interpolates joint rotations between endpoint '
+                       'poses, while rendering-camera values are linearly interpolated. Shot changes and '
+                       'long gaps are excluded.'},
+                {'ko': '③ Butterworth 필터로 자세의 떨림 완화 — 선택한 클립 안에서 사람별 관절 회전을 쿼터니언으로 변환하고 부호를 맞춘 뒤, '
+                       'Butterworth 저역통과 필터를 앞뒤 방향으로 적용했습니다. 빠르게 튀는 변화를 줄인 뒤 회전값을 다시 정규화했습니다. 체형은 사람별 중앙값으로 '
+                       '고정해 프레임마다 몸의 형태가 달라지는 현상을 줄였습니다.',
+                 'en': '3. Reduce jitter with a Butterworth filter — Within each selected clip, joint '
+                       'rotations are converted to sign-aligned quaternions and filtered forward and '
+                       'backward with a Butterworth low-pass filter, then normalized. Body shape is fixed to '
+                       'each person’s median estimate to reduce frame-to-frame shape variation.'},
+                {'ko': '④ 전후 결과 확인 — 같은 프레임의 메쉬를 나란히 비교하고, 움직임의 급격한 변화를 나타내는 Jerk로 결과를 점검했습니다. 아래 단계별 영상의 '
+                       'Fill과 Smoothing에서 보완 전후 차이를 확인할 수 있습니다.',
+                 'en': '4. Inspect the result — Frame-aligned mesh comparisons and Jerk, a measure of abrupt '
+                       'motion changes, are used to review outputs. The stage viewer’s Fill and Smoothing '
+                       'videos show before-and-after results.'}],
+ 'challenge': {'ko': '여러 사람이 겹치는 공연에서는 포즈가 일시적으로 누락되거나 흔들립니다. 모든 누락을 채우면 잘못된 모션까지 데이터에 포함될 수 있습니다.',
+               'en': 'Overlapping performers cause gaps and jitter. Filling every gap can introduce '
+                     'incorrect motion.'},
+ 'decision': {'ko': 'PHALP와 HMR 2.0으로 인물별 3D 자세를 얻은 뒤, 짧은 누락에는 SLERP 보간을, 프레임마다 흔들리는 자세에는 Butterworth 필터를 '
+                    '적용했습니다. 누락을 채우는 작업과 떨림을 줄이는 작업을 분리해 각각의 원인에 맞게 처리했습니다.',
+              'en': 'PHALP and HMR 2.0 provide person-level 3D poses. SLERP interpolation fills eligible '
+                    'short gaps, while a Butterworth filter reduces frame-to-frame jitter. Gap completion '
+                    'and smoothing address separate problems.'}},
  {'id': 'learning',
   'label': {'ko': '결과와 배운 점', 'en': 'Results & learning'},
   'title': {'ko': '모델을 연결하는 것에서, 사용할 수 있는 데이터를 만드는 것으로.',
