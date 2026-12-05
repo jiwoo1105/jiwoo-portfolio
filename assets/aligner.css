@@ -6,3 +6,6 @@
 .aligner-still>a{display:block;background:#090c11}
 .aligner-still img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .aligner-project .etri-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aligner-project.etri-tabs-ready .etri-flow{grid-template-columns:repeat(7,minmax(0,1fr))}
+.aligner-project.etri-tabs-ready .etri-flow strong{font-size:14px}
+@media(max-width:800px){.aligner-project.etri-tabs-ready .etri-flow{grid-template-columns:repeat(4,minmax(0,1fr))}}

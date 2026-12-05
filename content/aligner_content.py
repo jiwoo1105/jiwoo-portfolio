@@ -54,124 +54,150 @@ PROJECT = {'slug': 'mask-aligner',
              'en': 'Four wafers aligned in a row · final centre error 1.04–1.55 px'},
             False)],
  'sections': [{'id': 'problem',
-               'label': {'ko': '프로젝트와 나의 역할', 'en': 'Project & contribution'},
-               'title': {'ko': '따로 돌던 이송과 정렬을, 멈추지 않는 하나의 공정으로.',
-                         'en': 'Turning separate transfer and alignment tools into one continuous process.'},
-               'paragraphs': [{'ko': '마스크 얼라이너는 고정된 마스크의 기준 키에 웨이퍼의 키를 맞추는 장비입니다. 팀은 이송부(레일·Z·전자석), 프리얼라인 '
-                                     '카메라, 정밀 스테이지와 정밀 얼라인 카메라로 장비를 만들었고, 소프트웨어는 처음에 이송 패널과 정밀 얼라인 앱이 따로 '
-                                     '돌았습니다.',
-                               'en': 'A mask aligner matches a wafer’s keys to the reference keys of a fixed '
-                                     'mask. The team built a transfer arm (rails, Z axis, electromagnet), a '
-                                     'prealign camera and a fine stage with its own camera. At first, the transfer '
-                                     'panel and the fine-alignment app ran separately.'},
-                              {'ko': '저는 두 프로그램을 하나로 묶어 버튼 한 번으로 FOUP 인출부터 정밀 정렬까지 이어지게 하고, 한 장을 정렬하는 동안 다음 '
-                                     '웨이퍼를 가져와 각도까지 재 두는 연속 운전을 구현했습니다. 이송 14단계 자동 시퀀스와 Mega 펌웨어, 프리얼라인 각도 '
-                                     '측정도 담당했습니다. 정밀 얼라인의 키 검출·측정·추적기는 팀원이 구현했습니다.',
-                               'en': 'I combined the two programs so one button runs from cassette pickup to fine '
-                                     'alignment, and implemented a continuous mode that fetches and measures the '
-                                     'next wafer while the current one is aligned. I also built the 14-step '
-                                     'transfer sequence, the Mega firmware integration and prealign angle '
-                                     'measurement. Teammates implemented the fine-alignment key detector, '
-                                     'measurement and tracker.'}]},
-              {'id': 'overlap',
-               'label': {'ko': '난제 1 · 한 보드에서 두 공정 동시에', 'en': 'Challenge 1 · Two processes, one board'},
-               'title': {'ko': '정밀 얼라인이 도는 동안, 이송부도 멈추지 않게 하려면?',
-                         'en': 'How can transfer keep moving while fine alignment runs?'},
-               'challenge': {'ko': '두 앱이 각자 시리얼 포트를 열어 한 번에 하나만 보드를 쓸 수 있었고, 펌웨어도 레일을 하나씩만 구동했습니다. 정지 명령은 모든 '
-                                   '축을 멈췄고, 두 쪽이 동시에 응답을 기다리면 서로의 완료 응답을 가져갈 수 있었습니다.',
-                             'en': 'Each app opened its own serial port, so only one could use the board, and the '
-                                   'firmware drove one rail at a time. Stop halted every axis, and two waiting '
-                                   'callers could consume each other’s completion replies.'},
-               'decision': {'ko': '보드 연결을 하나로 두고 정밀 앱은 같은 모양의 링크로 명령을 보내게 했습니다. 응답은 축 글자별 우편함으로 나눠 기다리는 쪽에만 '
-                                  '전달하고, 정지는 각 공정의 축만 멈추도록 나눴습니다.',
-                            'en': 'One process owns the board; the fine-alignment app sends commands through a '
-                                  'link with the same interface. Replies are routed by axis letter to whoever '
-                                  'waits on them, and stop is split so each process halts only its own axes.'},
-               'paragraphs': [{'ko': '펌웨어 v2로 레일 4개를 동시에 구동하고, 정밀 카메라 프레임은 프리얼라인 측정이 빌려 쓰도록 공유했습니다. 그 위에서 '
-                                     '가져오기 → (정밀 종료 대기) → 넘기기 → 정밀 START → 다음 가져오기를 반복하는 파이프라인을 만들었습니다.',
-                               'en': 'With firmware v2 driving four rails at once and the fine camera’s frames '
-                                     'shared with prealign measurement, I built a loop of fetch → (wait for fine '
-                                     'alignment) → hand over → start fine alignment → fetch the next wafer.'}],
-               'outcome': {'ko': '2026-12-04 실장비 운전에서 웨이퍼 #6을 정렬하는 약 68초 동안 이송부가 #7을 FOUP에서 꺼내 8단계 각도 측정까지 마쳤고, '
-                                 '#6이 끝나자 확인 없이 바로 넘겼습니다.',
-                           'en': 'In the 4 December 2026 rig run, while wafer #6 was aligned for about 68 s, the '
-                                 'transfer arm fetched #7 and finished its angle measurement, then handed it over '
-                                 'as soon as #6 was done.'},
-               'image': 'aligner/overlap-ko.png', 'image_en': 'aligner/overlap-en.png',
-               'image_alt': {'ko': '실장비 화면 녹화의 단계 전환 시각으로 그린 겹침 타임라인. #6 정밀 얼라인(144–212초)과 #7 가져오기·각도 측정이 겹칩니다.',
-                             'en': 'Overlap timeline drawn from stage changes in the rig recording: fine alignment '
-                                   'of #6 (144–212 s) overlaps fetching and measuring #7.'},
-               'evidence': [({'ko': '통합 스테이션 설명', 'en': 'Integrated station notes'}, REPO + '/blob/main/docs/station.md'),
-                            ({'ko': '연속 운전 PR', 'en': 'Continuous-run PR'}, REPO + '/pull/10')]},
-              {'id': 'prealign',
-               'label': {'ko': '난제 2 · 프리얼라인 각도', 'en': 'Challenge 2 · Prealign angle'},
-               'title': {'ko': '정밀 스테이지에 닿기 전에, 각도를 얼마나 돌려야 하는지 알려면?',
-                         'en': 'How much should the wafer turn before it reaches the fine stage?'},
-               'challenge': {'ko': '프리얼라인은 마스크 키(정밀 카메라)와 웨이퍼 십자(웨이퍼 카메라)의 각도 차이로 보정각을 구합니다. 그런데 공유 프레임을 '
-                                   '640×480으로 줄여 쓰면서 20px 남짓한 마스크 사각이 사라져 “마스크 사각점 0/8”로 측정이 계속 실패했습니다.',
-                             'en': 'The correction angle comes from the mask keys (fine camera) and the wafer '
-                                   'crosses (wafer camera). Because the shared frame was downscaled to 640×480, '
-                                   'the ~20 px mask squares vanished and measurement kept failing with 0/8 '
-                                   'squares.'},
-               'decision': {'ko': '마스크는 움직이지 않는 판이라는 점을 이용했습니다. 정밀 얼라인 검출기가 원본 해상도에서 이미 잡은 마스크 키를 좌표만 '
-                                  '변환해 재사용하고, 웨이퍼 십자는 180° 뒤집힘까지 판별했습니다.',
-                            'en': 'The mask plate never moves, so I reused the mask keys the fine-alignment '
-                                  'detector had already found at full resolution, converting only the '
-                                  'coordinates, and added a 180° check for the wafer crosses.'},
-               'paragraphs': [{'ko': '키 하나가 아니라 두 키 쌍을 잇는 기준선의 각도를 비교해 한 점의 오차 영향을 줄였습니다. 회전은 정밀 스테이지로 이송하는 '
-                                     '동안 함께 수행해 대기 시간을 늘리지 않습니다.',
-                               'en': 'Comparing the baseline between two key pairs, rather than a single key, '
-                                     'reduces the effect of one bad point. The rotation runs during transfer to '
-                                     'the fine stage, adding no waiting time.'}],
-               'outcome': {'ko': '실장비에서 매 장 보정각을 얻었습니다. 영상 속 #6은 마스크 88.63°, 웨이퍼 129.16°로 보정각 -40.53°, #7은 85.12°였습니다.',
-                           'en': 'The rig produced a correction angle for every wafer: −40.53° for #6 (mask '
-                                 '88.63°, wafer 129.16°) and 85.12° for #7.'},
-               'image': 'aligner/prealign-panel.jpg',
-               'image_alt': {'ko': '운전 화면의 프리얼라인 패널 · 두 카메라의 키 검출과 보정각', 'en': 'Prealign panel in the HMI: keys from both cameras and the correction angle'},
-               'evidence': [({'ko': '정밀 카메라 마스크 키 재사용 커밋', 'en': 'Reuse fine-camera mask keys'}, REPO + '/commits/main/tools/key_prealign.py')]},
-              {'id': 'fine',
-               'label': {'ko': '정밀 얼라인 · 검출과 추적 (팀 구현)', 'en': 'Fine alignment · Detection & tracking (team)'},
-               'title': {'ko': '키가 서로 겹쳐 가려져도, 중심을 놓치지 않습니다.',
-                         'en': 'Keeping the centres even when the keys hide each other.'},
-               'paragraphs': [{'ko': 'YOLO(입력 1280)가 마스크 사각 8개와 웨이퍼 십자 2개를 찾고, 좌표는 박스가 아니라 원본 영상의 블롭 중심과 경계에서 잽니다. '
-                                     '키를 처음 잡는 경로에서는 SAM 2.1로 사각 영역을 분할해 정제하는 옵션도 갖췄습니다. θ를 먼저 맞춘 뒤 X·Y를 새 영상으로 '
-                                     '다시 재며 반복 보정하고, 중심 차이 1.0px 이내가 3회 연속이면 완료합니다.',
-                               'en': 'YOLO at 1280 px finds eight mask squares and two wafer crosses; coordinates '
-                                     'come from blob centres and edges in the original image, not the boxes. An '
-                                     'acquisition path can refine the squares with SAM 2.1 segmentation. θ is '
-                                     'corrected first, then X·Y with fresh frames, finishing after three '
-                                     'consecutive readings within 1.0 px.'},
-                              {'ko': '정렬이 끝나갈수록 웨이퍼 십자가 마스크 사각 위에 겹쳐 검출이 끊깁니다. 추적기는 고정된 마스크를 마지막으로 8개가 모두 '
-                                     '보였던 위치로 유지하고, 십자는 가려지지 않는 웨이퍼 원판 가장자리와 십자까지의 상대 위치로 이어 잡은 뒤 템플릿 정합으로 '
-                                     '몇 px 안에서 보정합니다. 반복되는 사각 격자에 한 칸 어긋나 잠기던 문제를 이렇게 막았습니다.',
-                               'en': 'Near alignment, the crosses overlap the squares and detection breaks. The '
-                                     'tracker holds the fixed mask at its last fully visible position and places '
-                                     'each cross from the uncovered wafer rim plus its offset, refining by '
-                                     'template fitting within a few pixels. This stopped the fit from locking one '
-                                     'square pitch off.'}],
+               'label': {'ko': '프로젝트 소개', 'en': 'About the project'},
+               'title': {'ko': '웨이퍼를 꺼내 마스크 키에 맞추기까지, 사람 손 없이 이어지게.',
+                         'en': 'From the cassette to the mask keys, without a human in the loop.'},
+               'paragraphs': [{'ko': '노광 공정에서 마스크 얼라이너는 고정된 마스크의 기준 키에 웨이퍼의 키를 맞추는 장비입니다. 키 하나가 20px 남짓으로 작고, '
+                                     '정렬이 끝나갈수록 두 키가 겹쳐 서로를 가리기 때문에, 사람이 현미경을 보며 맞추는 일을 카메라와 모터로 옮기는 것이 '
+                                     '쉽지 않습니다.',
+                               'en': 'A mask aligner matches a wafer’s keys to the reference keys of a fixed mask. '
+                                     'Each key is only about 20 px wide, and the keys overlap and hide each other '
+                                     'as alignment nears its end, so moving this manual microscope work to '
+                                     'cameras and motors is hard.'},
+                              {'ko': '융합반도체공학전공과 소프트웨어학과 7인 팀이 이송부(레일·Z·전자석), 프리얼라인 카메라, 정밀 스테이지와 정밀 카메라를 '
+                                     '갖춘 장비를 직접 만들고, FOUP 인출부터 각도 보정, 정밀 정렬까지를 버튼 한 번으로 연속 운전하는 것을 목표로 했습니다. '
+                                     '한 장을 정렬하는 동안 다음 웨이퍼를 미리 준비해 대기 시간을 줄이는 데 의미가 있습니다.',
+                               'en': 'A seven-person team from semiconductor engineering and software built the rig '
+                                     '(transfer rails, Z axis and electromagnet, a prealign camera, a fine stage '
+                                     'with its own camera) and aimed to run cassette pickup, angle correction and '
+                                     'fine alignment from a single button, preparing the next wafer while the '
+                                     'current one is aligned.'},
+                              {'ko': '저는 따로 돌던 이송 패널과 정밀 얼라인 앱을 한 프로그램·한 보드로 묶어 연속 운전을 구현했고, 이송 14단계 자동 '
+                                     '시퀀스와 Mega 펌웨어 통합, 프리얼라인 각도 측정을 맡았습니다. 아래 난제에서 다루는 정밀 얼라인의 키 검출·추적기는 '
+                                     '팀원이 구현했으며, 저는 그 결과를 프리얼라인과 연속 운전에 연결했습니다.',
+                               'en': 'I merged the separate transfer panel and fine-alignment app into one program '
+                                     'on one board for continuous running, and built the 14-step transfer '
+                                     'sequence, the Mega firmware integration and prealign angle measurement. '
+                                     'The fine-alignment detector and tracker discussed below were implemented by '
+                                     'teammates; I connected their output to prealign and the continuous run.'}]},
+              {'id': 'detect-challenge',
+               'label': {'ko': '난제 1 · 작은 키를 실장비 영상에서 찾기', 'en': 'Challenge 1 · Finding tiny keys on the rig'},
+               'title': {'ko': '규칙 기반 OpenCV만으로, 실장비의 키를 계속 찾을 수 있을까?',
+                         'en': 'Can rule-based OpenCV keep finding the keys on the real rig?'},
+               'challenge': {'ko': '처음에는 밝기 임계값과 윤곽 모양으로 키를 찾는 OpenCV 경로로 정렬했습니다. 한 장면에서는 잘 동작했지만 키 종류마다 규칙을 '
+                                   '따로 맞춰야 했고, 합성 영상으로 학습한 AI 모델은 실장비 프레임에서 두 키를 27.4%만 찾았습니다. 또 모델의 박스 좌표만으로는 '
+                                   '1px 단위 정렬이 불가능했습니다.',
+                             'en': 'We first aligned with an OpenCV path that finds keys by brightness thresholds '
+                                   'and contour shape. It worked on one scene, but each key type needed its own '
+                                   'rules, and a model trained on synthetic images found both keys in only 27.4% '
+                                   'of rig frames. Box coordinates alone could not reach 1 px either.'},
+               'decision': {'ko': '찾기와 재기를 나눴습니다. 실장비 프레임으로 파인튜닝한 YOLO가 키의 후보 위치를 찾고, SAM2는 키를 처음 잡을 때만 영역을 '
+                                  '정제하며, 정렬 좌표는 원본 영상의 경계와 블롭 중심에서 서브픽셀로 측정합니다.',
+                            'en': 'Finding and measuring were split: a YOLO model fine-tuned on rig frames finds '
+                                  'candidate keys, SAM2 refines the region only when a key is first acquired, and '
+                                  'alignment coordinates are measured at sub-pixel level from edges and blob '
+                                  'centres in the original image.'},
+               'paragraphs': [{'ko': '① OpenCV + 서브픽셀로 첫 정렬 — 2026-10-12 실장비에서 규칙 기반 검출과 경계 피팅으로 중심 차이를 124.98px에서 0.406px까지 '
+                                     '줄였습니다. 동작은 확인했지만, 조명과 배경이 바뀔 때마다 규칙을 다시 맞춰야 하는 한계가 보였습니다.',
+                               'en': '① First alignment with OpenCV + sub-pixel fitting — on 12 October 2026, '
+                                     'rule-based detection and edge fitting reduced the centre gap from 124.98 px to '
+                                     '0.406 px on the rig, but the rules needed retuning whenever lighting or '
+                                     'background changed.'},
+                              {'ko': '② YOLO + SAM2 관찰 시험 — 2026-10-02 실제 사진 9장으로 YOLO26n이 마스크 사각과 웨이퍼 키를 찾고, SAM 2.1이 그 '
+                                     '박스 안을 분할하는 연결을 모터를 움직이지 않고 확인했습니다. 다만 합성 데이터로 학습한 모델은 실장비 프레임에서 '
+                                     '두 키를 27.4%만 찾았습니다.',
+                               'en': '② Observing YOLO + SAM2 — on 2 October 2026, nine real photos confirmed that '
+                                     'YOLO26n could find mask squares and wafer keys and SAM 2.1 could segment inside '
+                                     'those boxes, without moving any motor. The synthetic-trained model, however, '
+                                     'found both keys in only 27.4% of rig frames.'},
+                              {'ko': '③ 실장비 프레임으로 YOLO 파인튜닝 — 11월 5일 장비 운전 중 기록한 1,863프레임을 자동 라벨링해 YOLO11n을 학습했습니다. '
+                                     '정지 프레임 383장에서 두 키 검출률이 27.4%에서 97.7%로 올랐고, 프레임당 52ms, OpenCV 측정과의 차이는 p95 0.36px였습니다. '
+                                     '이 모델을 기본 검출기로 바꿨습니다.',
+                               'en': '③ Fine-tuning YOLO on rig frames — 1,863 frames recorded on 5 November were '
+                                     'auto-labelled to train YOLO11n. On 383 stationary frames, both-key detection '
+                                     'rose from 27.4% to 97.7% at 52 ms per frame, within 0.36 px (p95) of the OpenCV '
+                                     'measurement, and it became the default detector.'},
+                              {'ko': '④ 박스는 후보, 좌표는 기하 측정 — 한 화면에 두 키 쌍을 담기 위해 입력을 1280으로 키웠고, 검은 스테이지 위에서 YOLO가 '
+                                     '놓친 사각은 주변보다 어두운 국소 대비 피크로 채웠습니다. 두 키를 같은 크기의 2×2 사각 패턴으로 함께 맞춰, 한 점이 '
+                                     '틀려도 중심이 흔들리지 않게 했습니다.',
+                               'en': '④ Boxes as candidates, geometry for coordinates — the input grew to 1280 px to '
+                                     'hold two key pairs in one view, and squares YOLO missed over the black stage '
+                                     'were filled in as local contrast peaks. Both keys are fitted together as equal '
+                                     '2×2 square patterns so one bad point does not move the centre.'}],
+               'gallery': [('aligner/key-pipeline.jpg',
+                            {'ko': '실장비 한 프레임의 카메라 원본 → YOLO 박스 → SAM2 분할 → 기하 측정 (저장소 README, 2026-11-20)',
+                             'en': 'One rig frame: camera → YOLO boxes → SAM2 masks → geometric centres (repository README, 20 Nov 2026)'})],
+               'evidence': [({'ko': 'YOLO 파인튜닝 전환 커밋', 'en': 'Switch to the fine-tuned YOLO'}, REPO + '/commit/ffbafc5')]},
+              {'id': 'track-challenge',
+               'label': {'ko': '난제 2 · 키가 겹쳐 가려질 때', 'en': 'Challenge 2 · When the keys hide each other'},
+               'title': {'ko': '정렬이 거의 끝날수록 키가 안 보인다면, 무엇을 기준으로 맞출까?',
+                         'en': 'If the keys disappear as alignment nears its end, what do we align to?'},
+               'challenge': {'ko': '정렬이 끝나갈수록 웨이퍼 십자가 마스크 사각 위에 겹쳐 검출이 끊깁니다. 같은 사각이 일정한 간격으로 반복되기 때문에, '
+                                   '프레임마다 새로 맞추면 한 칸(약 50px) 어긋난 위치에 잠기는 일이 2026-11-18 실장비에서 실제로 일어났습니다.',
+                             'en': 'Near the end, the wafer crosses cover the mask squares and detection breaks. '
+                                   'Because the squares repeat at a fixed pitch, refitting every frame locked onto '
+                                   'a position one pitch (about 50 px) off, as happened on the rig on 18 November '
+                                   '2026.'},
+               'decision': {'ko': '보이는 것만 매번 새로 찾지 않고, 변하지 않는 것을 기준으로 추적했습니다. 고정된 마스크는 마지막으로 온전히 보인 위치를 '
+                                  '유지하고, 웨이퍼 십자는 가려지지 않는 웨이퍼 원판 가장자리에서 위치를 잡은 뒤 템플릿 정합으로 몇 px 안에서 보정합니다.',
+                            'en': 'Instead of re-finding only what is visible, tracking anchors on what does not '
+                                  'change: the fixed mask keeps its last fully visible position, and each cross is '
+                                  'placed from the uncovered wafer rim, then refined by template fitting within a '
+                                  'few pixels.'},
+               'paragraphs': [{'ko': '① 두 개만 보여도 마스크 키 복원 — 마지막으로 온전했던 키에서 이어 추적하거나, 가려진 사각이 어두운 쪽을 골라 사각 2개로도 '
+                                     '키를 다시 세웠습니다.',
+                               'en': '① Rebuilding a mask key from two squares — tracking from the last full key, or '
+                                     'choosing the side whose hidden squares are dark.'},
+                              {'ko': '② 고정 마스크 유지 — 마스크 판은 움직이지 않으므로, 한 번의 정렬 동안 8개가 모두 보였던 측정을 유지합니다. 십자가 '
+                                     '근처에 없고 맞춤이 더 나을 때만 새 측정으로 교체해, 겹친 사각이 깨끗한 마스크를 덮어쓰지 않게 했습니다.',
+                               'en': '② Holding the fixed mask — the mask plate never moves, so the last measurement '
+                                     'with all eight squares is kept during a run and replaced only by a better fit '
+                                     'with no cross nearby, so merged squares never overwrite a clean mask.'},
+                              {'ko': '③ 웨이퍼 원판 가장자리로 십자 배치 — 반복되는 사각 격자 대신 원판 테두리와 십자까지의 상대 위치로 십자를 놓아 한 칸 '
+                                     '어긋남을 없앴습니다. 테두리가 45%만 보여도 원판을 인정합니다. 기록 재생 201프레임에서 마스크 중심 변동은 최대 1.18px'
+                                     '(p95 0.65px)였습니다.',
+                               'en': '③ Placing crosses from the wafer rim — crosses are positioned from the disc edge '
+                                     'and their offset rather than the repeating square grid, removing the one-pitch '
+                                     'lock; the disc counts with 45% of its rim visible. Over 201 replayed frames the '
+                                     'mask centre varied by at most 1.18 px (p95 0.65 px).'},
+                              {'ko': '④ 프리얼라인으로 연결 (내 작업) — 프리얼라인 각도 측정은 공유 프레임을 640×480으로 줄여 쓰다 20px 남짓한 사각이 사라져 '
+                                     '0/8로 계속 실패했습니다. 이 추적기가 원본 해상도에서 유지하는 고정 마스크 키를 좌표만 바꿔 재사용하고, 웨이퍼 십자는 '
+                                     '180° 뒤집힘까지 판별해 매 장 보정각을 얻었습니다.',
+                               'en': '④ Connecting it to prealign (my work) — prealign measurement used a shared frame '
+                                     'downscaled to 640×480, where the ~20 px squares vanished and it kept failing '
+                                     'with 0/8. I reused the fixed mask keys this tracker holds at full resolution, '
+                                     'converting only coordinates, and added a 180° check for the wafer crosses, so '
+                                     'every wafer got a correction angle.'}],
                'image': 'aligner/tracking-frame.jpg',
                'image_alt': {'ko': '십자가 마스크 사각 위에 겹친 상태에서 중심 오차 dx −0.2px, dy −1.1px로 추적 중인 정밀 카메라 화면 (실장비)',
                              'en': 'Fine camera while the crosses overlap the squares, tracking at dx −0.2 px, dy −1.1 px (rig)'},
-               'gallery': [('aligner/key-pipeline.jpg',
-                            {'ko': '실장비 한 프레임의 카메라 원본 → YOLO 박스 → SAM2 분할 → 기하 측정 (저장소 README, 2026-11-20)',
-                             'en': 'One rig frame: camera → YOLO boxes → SAM2 masks → geometric centres (repository README, 20 Nov 2026)'})]},
+               'evidence': [({'ko': '겹침 안전 추적 커밋', 'en': 'Overlap-safe tracking'}, REPO + '/commit/1425a2a')]},
               {'id': 'learning',
                'label': {'ko': '결과와 배운 점', 'en': 'Results & learning'},
-               'title': {'ko': '알고리즘보다, 공정이 멈추지 않게 잇는 일이 더 많았습니다.',
-                         'en': 'Most of the work was keeping the process from stopping.'},
+               'title': {'ko': '모델을 고르는 것보다, 장비에서 멈추지 않게 잇는 일이 더 많았습니다.',
+                         'en': 'Choosing models mattered less than keeping the rig from stopping.'},
                'paragraphs': [{'ko': '2026-12-04 연속 운전에서 웨이퍼별 최종 중심 오차는 #1 1.55px, #2 1.18px, #4 1.04px, #6 1.29px였고, 사람 개입 '
-                                     '없이 다음 장으로 이어졌습니다. 수치는 영상 px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) '
-                                     '경진대회에서 은상을 받았습니다.',
+                                     '없이 다음 장으로 이어졌습니다. #6을 정렬하는 약 68초 동안 이송부는 #7을 꺼내 각도 측정까지 마쳤습니다. 수치는 영상 '
+                                     'px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) 경진대회에서 은상을 받았습니다.',
                                'en': 'In the 4 December 2026 run, final centre errors were 1.55 px (#1), 1.18 px '
-                                     '(#2), 1.04 px (#4) and 1.29 px (#6), continuing to the next wafer without '
-                                     'intervention. Values are image pixels; physical μm calibration is future '
-                                     'work. The team received the Silver Award at the 2026 Capstone Design '
-                                     'Competition.'},
+                                     '(#2), 1.04 px (#4) and 1.29 px (#6), continuing without intervention; while '
+                                     '#6 was aligned for about 68 s, the arm fetched and measured #7. Values are '
+                                     'image pixels; μm calibration is future work. The team received the Silver '
+                                     'Award at the 2026 Capstone Design Competition.'},
+                              {'ko': '모델 하나의 정확도보다, 합성 데이터에서 실장비로 넘어갈 때 무엇이 깨지는지와 가려짐처럼 장비에서만 생기는 상황을 '
+                                     '먼저 정의하는 것이 중요했습니다. AI는 후보를 찾고 좌표는 기하로 재는 역할 분리가 결과를 설명 가능하게 만들었습니다.',
+                               'en': 'Defining what breaks between synthetic and rig images, and rig-only situations '
+                                     'such as occlusion, mattered more than any single model’s accuracy. Letting AI '
+                                     'find candidates while geometry measures coordinates kept results explainable.'},
                               {'ko': '포트가 바뀌고 USB 허브가 떨어지고, 축소된 프레임에서 키가 사라지는 문제는 코드만 봐서는 보이지 않았습니다. 실장비 로그와 '
                                      '화면을 함께 보며 어느 단계에서 멈췄는지 좁혀 가는 방식으로 연속 운전을 완성했습니다.',
                                'en': 'Changing ports, dropped USB hubs and keys lost in downscaled frames were not '
-                                     'visible from the code alone. I completed the continuous run by narrowing '
-                                     'down where it stopped using rig logs and the live screen together.'}]}],
+                                     'visible from the code alone. I completed the continuous run by narrowing down '
+                                     'where it stopped using rig logs and the live screen together.'}],
+               'image': 'aligner/overlap-ko.png', 'image_en': 'aligner/overlap-en.png',
+               'image_alt': {'ko': '실장비 화면 녹화의 단계 전환 시각으로 그린 겹침 타임라인. #6 정밀 얼라인(144–212초)과 #7 가져오기·각도 측정이 겹칩니다.',
+                             'en': 'Overlap timeline drawn from stage changes in the rig recording: fine alignment '
+                                   'of #6 (144–212 s) overlaps fetching and measuring #7.'}}],
  'links': [({'ko': '프로젝트 저장소', 'en': 'Project repository'}, REPO),
            ({'ko': '통합 스테이션 설명', 'en': 'Integrated station notes'}, REPO + '/blob/main/docs/station.md'),
            ({'ko': '장비 인계 자료', 'en': 'Rig handover notes'}, REPO + '/blob/main/docs/handover-2026-11-20.md')],

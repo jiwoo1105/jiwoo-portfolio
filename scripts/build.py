@@ -285,7 +285,6 @@ def render(lang, slug=None):
         if p.get('etri'):
             pass
         elif p.get('aligner'):
-            body+=render_aligner(lang, asset, aligner.STAGES)
             body+=f'<div class="motion-facts section-wrap"><div class="case-summary-panel"><h2>{L("프로젝트 한눈에 보기","At a glance")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
         elif p.get('showcase'):
             body+=showcase(p)
@@ -322,6 +321,8 @@ def render(lang, slug=None):
             body+='</div></section>'
             if p.get('etri') and s['id']=='problem':
                 body+=render_etri(lang, asset, etri.STAGES, ROOT)
+            if p.get('aligner') and s['id']=='problem':
+                body+=render_aligner(lang, asset, aligner.STAGES)
         if not p.get('etri'):
             body+=f'<section class="case-block" id="sources"><h2>{L("코드와 근거","Code & evidence")}</h2><div class="case-text"><h3>{L("구현과 판단의 근거를 함께 남깁니다.","The implementation and the evidence behind it.")}</h3><p>{p["stack"]}</p><div class="case-links">'+''.join(external(label,url) for label,url in p['links'])+f'</div><p class="source-note">{t(p["review_note"]) if p.get("review_note") else L("2026.11.03 검토 · 개인 기여와 팀 성과, 완료한 실험과 진행 중인 연구를 구분했습니다.","Reviewed 3 November 2026 · Personal contributions, team outcomes, completed experiments, and ongoing research are distinguished.")}</p></div></section>'
         body+='</div></div>'
