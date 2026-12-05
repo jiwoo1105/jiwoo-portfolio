@@ -56,29 +56,34 @@ PROJECT = {'slug': 'etri-music',
                        'motion and descriptions against the same intervals. The viewer below presents actual '
                        'stage outputs.'}]},
  {'id': 'grounding-challenge',
-  'label': {'ko': '난제 1 · 긴 영상에서 실제 공연 구간 찾기', 'en': 'Challenge 1 · Finding performances in long videos'},
-  'title': {'ko': '음악이 나온다고 모두 공연 장면일까?',
-            'en': 'Does music always mean a performance is happening?'},
-  'paragraphs': [{'ko': '먼저 오디오에서 음악으로 분류된 구간을 후보로 만들고 길이 조건을 적용했습니다. 가까운 후보를 합쳐 짧게 나뉜 검출 구간을 후속 판정에 사용할 수 '
-                        '있게 정리했습니다.',
-                  'en': 'Music-labeled audio intervals become candidates, with duration filtering and '
-                        'nearby-interval merging before visual review.'},
-                 {'ko': '음악만으로 공연 여부를 확정하지 않고, 후보 구간에서 뽑은 프레임을 공연 무대와 비공연 장면 설명에 비교했습니다. 무대로 판정된 프레임이 과반인 '
-                        '후보를 남기고, 가까운 유효 구간을 다시 합쳐 공연 구간을 구성했습니다.',
-                  'en': 'Sampled frames are compared against stage and non-stage descriptions. Candidates '
-                        'with a majority of stage votes are retained, then nearby valid intervals are '
-                        'merged.'},
-                 {'ko': '이렇게 얻은 공연 구간에 G001과 같은 식별자를 부여해 이후 추적과 클립 생성의 기준으로 사용했습니다. 시연의 시간축에는 DMZ에서 검출된 16개 '
-                        '구간을 표시했습니다.',
-                  'en': 'Performance IDs such as G001 provide a reference for tracking and clip creation. '
-                        'The demo timeline displays 16 detected DMZ intervals.'}],
-  'challenge': {'ko': '음악 검출의 시작과 끝이 실제 공연의 시작과 끝을 그대로 보장하지 않습니다. 검출 구간이 나뉘거나, 음악이 있어도 공연 장면이 아닌 후보가 포함될 수 '
-                      '있습니다.',
-                'en': 'Music boundaries do not necessarily match performance boundaries. Detections can '
-                      'fragment, and music can occur outside a performance scene.'},
-  'decision': {'ko': '오디오로 후보를 좁히고 영상으로 무대 여부를 확인한 뒤 시간적으로 가까운 결과를 묶는 방식으로, 공연 단위의 입력 구간을 만들었습니다.',
-               'en': 'Audio narrows the candidates, visual checks determine stage presence, and temporal '
-                     'merging produces performance-level inputs.'}},
+ 'label': {'ko': '난제 1 · 긴 영상에서 실제 공연 구간 찾기', 'en': 'Challenge 1 · Finding performances in long videos'},
+ 'title': {'ko': '음악이 나온다고 모두 공연 장면일까?', 'en': 'Does music always mean a performance is happening?'},
+ 'paragraphs': [{'ko': '① inaVAMOS로 음악 후보 찾기 — 영상의 소리를 분석해 음악으로 분류된 시간 구간을 추출했습니다. 길이 조건과 가까운 구간을 합치는 규칙을 '
+                       '적용해, 다음 단계에서 확인할 후보를 만들었습니다.',
+                 'en': '1. Find music candidates with inaVAMOS — Audio is segmented into labeled intervals. '
+                       'Music intervals are filtered by duration and nearby candidates are merged for visual '
+                       'review.'},
+                {'ko': '② SigLIP2로 공연 장면 확인하기 — 각 후보에서 뽑은 프레임을 “가수나 댄서가 공연 중인 무대”와 “비어 있거나 어두운 무대”라는 설명과 '
+                       '비교했습니다. SigLIP2는 이미지와 문장의 유사도를 계산하며, 공연 중인 무대 쪽 점수가 높은 프레임이 과반인 후보를 남겼습니다.',
+                 'en': '2. Check performance scenes with SigLIP2 — Sampled frames are compared with '
+                       'descriptions of singers or dancers performing and of empty or dark stages. SigLIP2 '
+                       'scores image–text similarity; candidates are retained when a majority of sampled '
+                       'frames favor the performance descriptions.'},
+                {'ko': '③ 결과를 공연 구간으로 묶기 — 무대 확인을 통과한 구간 중 시간 간격이 설정한 기준 이내인 구간을 합쳤습니다. 이렇게 정리한 시작과 끝을 인물 '
+                       '추적과 모션 추출의 공통 기준으로 사용해, 긴 영상 전체 대신 공연 구간을 후속 처리하도록 연결했습니다.',
+                 'en': '3. Group the results into performance intervals — Valid intervals are merged when '
+                       'the gap is within the configured threshold. Their start and end times become the '
+                       'shared reference for tracking and motion extraction, focusing downstream processing '
+                       'on performances.'}],
+ 'challenge': {'ko': '음악 검출의 시작과 끝이 실제 공연의 시작과 끝을 그대로 보장하지 않습니다. 검출 구간이 나뉘거나, 음악이 있어도 공연 장면이 아닌 후보가 포함될 수 '
+                     '있습니다.',
+               'en': 'Music boundaries do not necessarily match performance boundaries. Detections can '
+                     'fragment, and music can occur outside a performance scene.'},
+ 'decision': {'ko': '소리를 분석하는 inaVAMOS와 이미지와 문장을 비교하는 SigLIP2를 결합했습니다. inaVAMOS로 음악이 있는 후보를 좁히고, SigLIP2로 실제 '
+                    '공연 장면인지 한 번 더 확인해 소리만으로 판단하는 한계를 보완했습니다.',
+              'en': 'I combined inaVAMOS for audio segmentation with SigLIP2 for image–text comparison. '
+                    'inaVAMOS narrows the search to music intervals, while SigLIP2 checks for performance '
+                    'scenes rather than relying on sound alone.'}},
  {'id': 'motion-challenge',
   'label': {'ko': '난제 2 · 모션의 연속성과 품질', 'en': 'Challenge 2 · Motion continuity'},
   'title': {'ko': '사람이 가려지거나 자세가 떨릴 때, 어디까지 보완할까?',
