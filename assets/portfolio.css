@@ -461,3 +461,11 @@ body:has(.field-video-dialog[open]){overflow:hidden}
 @media(max-width:700px){.credential-entry{grid-template-columns:1fr;gap:12px;padding-block:25px}.credential-entry>a{justify-self:start}.credential-entry .credential-meta{padding:0}.credential-entry .credential-project{font-size:15px}.credential-group+.credential-group{margin-top:36px}}
 
 .education-honor{display:inline-block;vertical-align:middle;margin:6px 0 6px 14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--blue);font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;word-break:keep-all}@media(max-width:700px){.education-honor{display:table;margin:12px 0 0}}
+
+:root{--award-ink:#805b16;--award-bg:#fcf7e9;--award-border:#e5d3a5;--award-icon-bg:#f4e8c8}
+:root[data-theme=dark]{--award-ink:#e8c777;--award-bg:#29251c;--award-border:#655534;--award-icon-bg:#3b3220}
+.capstone-badge{padding:12px 17px 12px 12px;gap:13px;border-color:var(--award-border);background:var(--award-bg);border-radius:10px;box-shadow:0 3px 12px #00000004}
+.award-emblem{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--award-icon-bg);color:var(--award-ink)}.award-emblem svg{width:27px;height:27px}
+.capstone-badge .award-emblem{color:var(--award-ink)}.award-badge-copy{display:flex;flex-direction:column;gap:3px}.capstone-badge .award-badge-copy strong{color:var(--award-ink);font-size:18px;font-weight:700;line-height:1.3}.award-badge-copy small{font-size:11px;line-height:1.5;color:var(--body-copy)}
+.credential-entry .award-heading{display:flex;align-items:center;gap:15px;color:var(--award-ink)}.award-heading .award-emblem{width:48px;height:48px}
+@media(max-width:700px){.capstone-badge{max-width:100%;padding:10px 13px 10px 10px}.capstone-badge .award-badge-copy strong{font-size:17px}.credential-entry .award-heading{gap:12px}}

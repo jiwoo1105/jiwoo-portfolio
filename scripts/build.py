@@ -171,11 +171,18 @@ def render(lang, slug=None):
         video=p['field_video']; ident='field-video-'+p['slug']
         return f'<dialog class="field-video-dialog" id="{ident}" aria-labelledby="{ident}-title" aria-describedby="{ident}-description"><div class="field-video-header"><div><span class="eyebrow">DANZZAN × Npay</span><h2 id="{ident}-title">{t(video["title"])}</h2></div><button type="button" data-close-video aria-label="{L("영상 닫기", "Close video")}" autofocus>×</button></div><video controls playsinline preload="none" poster="{asset}{video["poster"]}" data-src="{asset}{video["video"]}" aria-label="{esc(t(video["title"]))}"></video><div class="field-video-caption"><p id="{ident}-description">{t(video["description"])}</p><span>{L("현장 영상 · 무음", "On-site footage · No audio")}</span></div><p class="field-video-error" role="status" hidden>{L("영상을 불러오지 못했습니다.", "The video could not be loaded.")} <a href="{asset}{video["video"]}">{L("영상 파일 열기", "Open video file")} ↗</a></p></dialog>'
 
+    def trophy():
+        return '<span class="award-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 6-5 6S7 12 7 8V3Z"/><path d="M7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v5m-4 2h8m-7-2h6"/></svg></span>'
+
     def capstone_badge(p):
         award=content.CAPSTONE_AWARDS.get(p['slug'])
+        issuer=L("SW중심대학사업단", "SW-Centered University Program")
+        if p['slug']=='conquer-health':
+            award={'ko':'벤치마크상','en':'Benchmark Award'}
+            issuer=L('루닛 · Conquer Health', 'Lunit · Conquer Health')
         if not award: return ''
-        issuer=t(award['issuer']) if award.get('issuer') else L("SW중심대학사업단", "SW-Centered University Program")
-        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{issuer} · <strong>{t(award)}</strong></span></p>'
+        if award.get('issuer'): issuer=t(award['issuer'])
+        return f'<div class="capstone-badge">{trophy()}<span class="award-badge-copy"><strong>{t(award)}</strong><small>{issuer}</small></span></div>'
 
     def card(p, featured=True):
         url=f'projects/{p["slug"]}.html'
@@ -242,9 +249,9 @@ def render(lang, slug=None):
                 description=issuer
                 if group_id=='awards':
                     project_name,award=name.rsplit(' · ',1)
-                    title=award
+                    title=f'{trophy()}<span>{award}</span>'
                     description=f'<span class="credential-project">{project_name}</span>{issuer}'
-                body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4>{title}</h4><p>{description}</p></div>{action}</article>'
+                body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4 class="{"award-heading" if group_id=="awards" else ""}">{title}</h4><p>{description}</p></div>{action}</article>'
             body+='</section>'
         body+=f'''</div></section><section class="contact contact-refresh section-wrap" id="contact" aria-labelledby="contact-title">
 <div class="contact-intro"><h2 id="contact-title">Let’s talk.</h2><p class="contact-invitation">{L('함께 만들고 싶은 것이 있다면,<br>편하게 이야기해요.','Have something in mind?<br>I’d love to hear about it.')}</p><p class="contact-context">{L('AI 연구와 서비스 개발,<br>그리고 함께할 기회에 관해.','About AI research, software,<br>and opportunities to work together.')}</p></div>
