@@ -250,7 +250,7 @@ def render(lang, slug=None):
              asset+'aws-generative-ai.pdf',L('수료증','Certificate'),True)]
         groups=[('awards',L('수상','Awards'),[rows[0],rows[2],rows[1],rows[4]]),
                 ('qualifications',L('자격','Qualifications'),[rows[5]]),
-                ('education',L('교육','Education'),[rows[3],rows[6],rows[7]])]
+                ('education',L('교육','Education'),[rows[3]])]
         for group_id,group_title,entries in groups:
             body+=f'<section class="credential-group" aria-labelledby="{group_id}-title"><h3 id="{group_id}-title" class="credential-group-title">{group_title}</h3>'
             for date,kind,name,issuer,url,action_label,new_tab in entries:
@@ -259,7 +259,7 @@ def render(lang, slug=None):
                 date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
                 if date and ' ~ ' in date:
                     start,end=date.split(' ~ ')
-                    date_markup=f'<span class="credential-period">{L("교육 기간","Training period")}</span><time datetime="{start}">{start.replace("-",".")}</time><span>–</span><time datetime="{end}">{end.replace("-",".")}</time>'
+                    date_markup=f'<span class="credential-period">{L("교육 기간","Training period")}</span><span class="credential-date-range"><time datetime="{start}">{start.replace("-",".")}</time>–<time datetime="{end}">{end.replace("-",".")}</time></span>'
                 title=name
                 description=issuer
                 if group_id=='awards':
