@@ -25,8 +25,8 @@ HOME = {'headline': {'ko': 'AI를 실제로 쓰이는<br>기능으로 만듭니�
                  'en': 'Jiwoo Park’s AI/ML portfolio: computer vision, 3D motion analysis, medical AI, and real-world service '
                        'development.'},
  'about_title': {'ko': '동작하는 이유까지,<br>이해하며 만듭니다.', 'en': 'I build with an understanding<br>of how things work.'},
- 'about': [{'ko': '영상 속 움직임을 분석하고, AI를 실제 서비스로 연결하는 개발자 박지우입니다. 컴퓨터 비전과 3D 동작 분석을 중심으로, 모델의 결과가 사람에게 유용한 기능이 되는 과정을 만듭니다.',
-            'en': 'I’m Jiwoo Park, a developer who analyzes motion in video and brings AI into practical applications. My work focuses on computer vision and 3D motion analysis, turning model outputs into useful features.'},
+ 'about': [{'ko': 'AI / ML 엔지니어이자 웹 백엔드 개발자 박지우입니다. 컴퓨터 비전과 3D 동작 분석을 중심으로, 모델의 결과가 사람에게 유용한 기능이 되는 과정을 만듭니다.',
+            'en': 'I’m Jiwoo Park, an AI / ML engineer and web backend developer. My work focuses on computer vision and 3D motion analysis, turning model outputs into useful features.'},
            {'ko': '코드가 왜 이렇게 동작하는지, 이 문제에 왜 이 설계가 필요한지 생각하며 개발합니다. 예상과 다른 결과가 나오면 입력 데이터와 처리 과정을 나눠 살펴보고, 실험과 로그로 원인을 확인합니다.',
             'en': 'As I build, I ask why the code behaves as it does and why a design fits the problem. When results differ from what '
                   'I expect, I examine the input data and each processing stage, using experiments and logs to investigate the '
