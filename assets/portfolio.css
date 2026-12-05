@@ -487,3 +487,5 @@ body:has(.field-video-dialog[open]){overflow:hidden}
 @media(max-width:700px){.credentials .credential-list{grid-template-columns:1fr;gap:26px}.credentials .credential-group:first-child{grid-row:auto}.credentials .credential-entry{padding:16px 0;gap:7px}.publications{padding-top:35px;padding-bottom:20px}.publication-card{grid-template-columns:34px minmax(0,1fr);gap:13px;padding:18px 0}.publication-card .paper-icon{width:34px;height:42px}.publication-card .paper-icon svg{width:21px;height:27px}.publication-copy h3{font-size:19px}.publication-authors,.publication-venue{font-size:13px}.credentials{padding-top:20px;padding-bottom:35px}}
 
 .credentials .credential-date-range{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0}
+
+.credentials .credential-certificates{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--blue);font-size:12px}.credential-certificates a:hover{text-decoration:underline}

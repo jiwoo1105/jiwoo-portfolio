@@ -250,12 +250,14 @@ def render(lang, slug=None):
              asset+'aws-generative-ai.pdf',L('수료증','Certificate'),True)]
         groups=[('awards',L('수상','Awards'),[rows[0],rows[2],rows[1],rows[4]]),
                 ('qualifications',L('자격','Qualifications'),[rows[5]]),
-                ('education',L('교육','Education'),[rows[3]])]
+                ('education',L('교육','Education'),[rows[3],('2026-07',L('교육 수료','Course completed'),'Agentic AI Foundations &amp; Generative AI Essentials on AWS','Amazon Web Services',None,None,False)])]
         for group_id,group_title,entries in groups:
             body+=f'<section class="credential-group" aria-labelledby="{group_id}-title"><h3 id="{group_id}-title" class="credential-group-title">{group_title}</h3>'
             for date,kind,name,issuer,url,action_label,new_tab in entries:
                 attrs=' target="_blank" rel="noopener noreferrer"' if new_tab else ''
                 action=f'<a href="{url}"{attrs} aria-label="{esc(name)} · {action_label}">{action_label} <span aria-hidden="true">↗</span></a>' if url else ''
+                if name.startswith('Agentic AI Foundations &amp;'):
+                    action=f'<div class="credential-certificates"><a href="{asset}aws-agentic-ai.pdf" target="_blank" rel="noopener noreferrer">{L("Agentic AI 수료증", "Agentic AI certificate")} ↗</a><a href="{asset}aws-generative-ai.pdf" target="_blank" rel="noopener noreferrer">{L("Generative AI 수료증", "Generative AI certificate")} ↗</a></div>'
                 date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
                 if date and ' ~ ' in date:
                     start,end=date.split(' ~ ')
