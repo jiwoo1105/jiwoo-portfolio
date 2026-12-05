@@ -75,7 +75,7 @@ PROJECTS = [{'slug': 'video-motion',
            'en': 'Led the overall pipeline design and implementation, including model integration, experiments, '
                  'and output review'},
   'period': {'ko': '2026.06–2026.11', 'en': 'Jun–Nov 2026'},
-  'context': {'ko': 'AIV Lab / ETRI 연구과제', 'en': 'AIV Lab / ETRI research project'},
+  'context': {'ko': 'AIV Lab / 영상·3D 모션 연구', 'en': 'AIV Lab / Video and 3D motion research'},
   'stack': 'Python / PyTorch / ViTDet-H / PHALP / HMR 2.0 / SMPL / GMR / MuJoCo',
   'repo': 'https://github.com/DKU-AIM/video-motion-pipeline',
   'caption': {'ko': '같은 6초의 선수 크롭 ↔ HMR 2.0 실제 출력 · 상세에서 단계별 시연',
@@ -85,9 +85,9 @@ PROJECTS = [{'slug': 'video-motion',
                 'label': {'ko': '프로젝트 소개', 'en': 'Project overview'},
                 'title': {'ko': '영상 속 움직임을 로봇 학습에 연결하기 위한 데이터 파이프라인입니다.',
                           'en': 'A pipeline for connecting motion in video to robot learning.'},
-                'paragraphs': [{'ko': 'ETRI 연구과제에서 영상의 인물 추적, 선수별 크롭, 3D 모션 복원과 결과 검수를 연결하는 파이프라인 전반의 설계·구현을 '
+                'paragraphs': [{'ko': '영상의 인물 추적, 선수별 크롭, 3D 모션 복원과 결과 검수를 연결하는 파이프라인 전반의 설계·구현을 '
                                       '주도했습니다. 사전학습 모델을 연동하고, 출력이 원본 영상의 어느 사람·어느 순간에서 나왔는지 확인할 수 있게 만들었습니다.',
-                                'en': 'For an ETRI research project, I led the design and implementation of a '
+                                'en': 'I led the design and implementation of a '
                                       'pipeline connecting person tracking, person crops, 3D motion '
                                       'reconstruction and review. I integrated pretrained models and made outputs '
                                       'traceable to a person and moment in the source video.'},
