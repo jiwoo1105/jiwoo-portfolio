@@ -181,11 +181,9 @@ PROJECT = {'slug': 'mask-aligner',
                'label': {'ko': '결과와 배운 점', 'en': 'Results & learning'},
                'title': {'ko': '모델을 고르는 것보다, 장비에서 멈추지 않게 잇는 일이 더 많았습니다.',
                          'en': 'Choosing models mattered less than keeping the rig from stopping.'},
-               'paragraphs': [{'ko': '2026-12-04 연속 운전에서 웨이퍼별 최종 중심 오차는 #1 1.55px, #2 1.18px, #4 1.04px, #6 1.29px였고, 사람 개입 '
-                                     '없이 다음 장으로 이어졌습니다. #6을 정렬하는 약 68초 동안 이송부는 #7을 꺼내 각도 측정까지 마쳤습니다. 수치는 영상 '
-                                     'px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) 경진대회에서 은상을 받았습니다.',
-                               'en': 'In the 4 December 2026 run, final centre errors were 1.55 px (#1), 1.18 px '
-                                     '(#2), 1.04 px (#4) and 1.29 px (#6), continuing without intervention; while '
+               'paragraphs': [{'ko': '2026-12-04 연속 운전에서 웨이퍼가 사람 개입 없이 다음 장으로 이어졌고, #6을 정렬하는 약 68초 동안 이송부는 #7을 꺼내 '
+                                     '각도 측정까지 마쳤습니다. 정렬 오차는 영상 px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) 경진대회에서 은상을 받았습니다.',
+                               'en': 'In the 4 December 2026 run, wafers continued without intervention; while '
                                      '#6 was aligned for about 68 s, the arm fetched and measured #7. Values are '
                                      'image pixels; μm calibration is future work. The team received the Silver '
                                      'Award at the 2026 Capstone Design Competition.'},
