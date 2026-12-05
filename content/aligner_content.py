@@ -61,17 +61,18 @@ PROJECT = {'slug': 'mask-aligner',
                'label': {'ko': '프로젝트 소개', 'en': 'About the project'},
                'title': {'ko': '웨이퍼를 꺼내 마스크 키에 맞추기까지, 사람 손 없이 이어지게.',
                          'en': 'From the cassette to the mask keys, without a human in the loop.'},
-               'paragraphs': [{'ko': '노광 공정에서 마스크 얼라이너는 고정된 마스크의 기준 키에 웨이퍼의 키를 맞추는 장비입니다. 키 하나가 20px 남짓으로 작고, '
+               'paragraphs': [{'ko': '노광 공정에서 마스크 얼라이너는 고정된 마스크의 기준 키에 웨이퍼의 키를 맞추는 장비입니다. 카메라 영상에서 키 사각 하나가 '
+                                     '20px 남짓으로 작고, '
                                      '정렬이 끝나갈수록 두 키가 겹쳐 서로를 가리기 때문에, 사람이 현미경을 보며 맞추는 일을 카메라와 모터로 옮기는 것이 '
                                      '쉽지 않습니다.',
                                'en': 'A mask aligner matches a wafer’s keys to the reference keys of a fixed mask. '
-                                     'Each key is only about 20 px wide, and the keys overlap and hide each other '
+                                     'Each key square is only about 20 px wide in the camera image, and the keys overlap and hide each other '
                                      'as alignment nears its end, so moving this manual microscope work to '
                                      'cameras and motors is hard.'},
-                              {'ko': '융합반도체공학전공과 소프트웨어학과 7인 팀이 이송부(레일·Z·전자석), 프리얼라인 카메라, 정밀 스테이지와 정밀 카메라를 '
+                              {'ko': '팀은 이송부(레일·Z·전자석), 프리얼라인 카메라, 정밀 스테이지와 정밀 카메라를 '
                                      '갖춘 장비를 직접 만들고, FOUP 인출부터 각도 보정, 정밀 정렬까지를 버튼 한 번으로 연속 운전하는 것을 목표로 했습니다. '
                                      '한 장을 정렬하는 동안 다음 웨이퍼를 미리 준비해 대기 시간을 줄이는 데 의미가 있습니다.',
-                               'en': 'A seven-person team from semiconductor engineering and software built the rig '
+                               'en': 'The team built the rig '
                                      '(transfer rails, Z axis and electromagnet, a prealign camera, a fine stage '
                                      'with its own camera) and aimed to run cassette pickup, angle correction and '
                                      'fine alignment from a single button, preparing the next wafer while the '
@@ -164,7 +165,7 @@ PROJECT = {'slug': 'mask-aligner',
                                      'and their offset rather than the repeating square grid, removing the one-pitch '
                                      'lock; the disc counts with 45% of its rim visible. Over 201 replayed frames the '
                                      'mask centre varied by at most 1.18 px (p95 0.65 px).'},
-                              {'ko': '④ 프리얼라인으로 연결 (내 작업) — 프리얼라인 각도 측정은 공유 프레임을 640×480으로 줄여 쓰다 20px 남짓한 사각이 사라져 '
+                              {'ko': '④ 프리얼라인으로 연결 (내 작업) — 프리얼라인 각도 측정은 공유 프레임을 640×480으로 줄여 쓰다 원본 영상에서 20px 남짓한 사각이 사라져 '
                                      '0/8로 계속 실패했습니다. 이 추적기가 원본 해상도에서 유지하는 고정 마스크 키를 좌표만 바꿔 재사용하고, 웨이퍼 십자는 '
                                      '180° 뒤집힘까지 판별해 매 장 보정각을 얻었습니다.',
                                'en': '④ Connecting it to prealign (my work) — prealign measurement used a shared frame '
