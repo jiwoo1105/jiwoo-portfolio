@@ -154,3 +154,5 @@ ETRI는 연구과제 맥락으로, 총학생회·NAVER Face Sign은 축제 입�
 상세 영상은 `preload="none"` 및 브라우저 기본 컨트롤로 제공하며 자동 재생하지 않습니다. 홈 미리보기는 기존 사이트의 모션 정지와 reduced-motion 설정을 따릅니다. 모바일에서는 비교 영상과 JSON 예시를 세로로 쌓고 긴 JSON 문장은 줄바꿈합니다.
 
 2026-12-06 본인 정정: Pre-SKALA 부트캠프 1기 우수교육생, 교육 기간 2026.10.21–2026.11.11 표시. 종전 날짜 미표시 요청을 대체합니다. SK AX 온라인 AI 부트캠프 소개 근거: https://skcareers.tistory.com/3678 및 https://ipa.gist.ac.kr/kr/html/sub06/061203.html?GotoPage=1&mode=V&no=223872 . 교육 기간은 선정일이 아닙니다.
+
+2026-12-06 논문: 사용자 확인으로 대한체육학회지 게재 승인·게재 대기 상태 반영. 제목과 저자 순서는 첨부 HWPX 대조, 학술지명은 본인 확인 및 KCI ISSN3022-8220 대조. 권호/DOI/승인일은 미정. 원고 미공개. Jon Barron(https://jonbarron.info/)과 Kaixin Chai(https://cckaixin.github.io/myWebsite/)의 제목–저자–학술지–링크 구성 참고. 축구는 Other에서 Conquer Health 다음에 배치.

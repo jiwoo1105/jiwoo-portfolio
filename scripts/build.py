@@ -24,6 +24,10 @@ PROJECTS.insert(next(i for i, p in enumerate(PROJECTS) if p['slug'] == 'danzzan'
 content.SUMMARIES['etri-music'] = etri.SUMMARY
 content.SUMMARIES['mask-aligner'] = aligner.SUMMARY
 content.CAPSTONE_AWARDS['mask-aligner'] = aligner.AWARD
+# Keep Lunit and soccer adjacent in Other projects.
+FEATURED = [p for p in PROJECTS if p['slug'] in ('etri-music','video-motion','danzzan','mask-aligner')]
+OTHER = [next(p for p in PROJECTS if p['slug']==slug) for slug in ('conquer-health','soccer-analysis','fish-detection','medguard','medai-agent')]
+
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -43,7 +47,7 @@ def render(lang, slug=None):
     alternate = ('../../' if slug else '../') + local_path if lang == 'en' else ('../en/' if slug else 'en/') + local_path
     title = t(project['title']) + ' — Park Jiwoo' if project else 'Park Jiwoo — AI / ML Developer'
     description = t(project['desc']) if project else t(content.HOME['description'])
-    links = ''.join(f'<a href="{home}#{id}">{label}</a>' for id,label in [('work',L('프로젝트','Work')),('about',L('소개','About')),('credentials',L('수상·자격','Credentials')),('contact',L('연락','Contact'))])
+    links = ''.join(f'<a href="{home}#{id}">{label}</a>' for id,label in [('work',L('프로젝트','Work')),('about',L('소개','About')),('publications',L('논문·수상','Publications')),('contact',L('연락','Contact'))])
     theme_label=L('다크 모드로 전환','Switch to dark mode')
     language_links = (f'<span lang="ko" aria-current="page">KO</span><a data-language-link href="{alternate}" lang="en" hreflang="en" aria-label="View this page in English">EN</a>' if lang=='ko' else f'<a data-language-link href="{alternate}" lang="ko" hreflang="ko" aria-label="이 페이지를 한국어로 보기">KO</a><span lang="en" aria-current="page">EN</span>')
     companion_script = f'<script type="module" src="{asset}companion-loader.js"></script>' if not project else ''
@@ -171,6 +175,15 @@ def render(lang, slug=None):
         video=p['field_video']; ident='field-video-'+p['slug']
         return f'<dialog class="field-video-dialog" id="{ident}" aria-labelledby="{ident}-title" aria-describedby="{ident}-description"><div class="field-video-header"><div><span class="eyebrow">DANZZAN × Npay</span><h2 id="{ident}-title">{t(video["title"])}</h2></div><button type="button" data-close-video aria-label="{L("영상 닫기", "Close video")}" autofocus>×</button></div><video controls playsinline preload="none" poster="{asset}{video["poster"]}" data-src="{asset}{video["video"]}" aria-label="{esc(t(video["title"]))}"></video><div class="field-video-caption"><p id="{ident}-description">{t(video["description"])}</p><span>{L("현장 영상 · 무음", "On-site footage · No audio")}</span></div><p class="field-video-error" role="status" hidden>{L("영상을 불러오지 못했습니다.", "The video could not be loaded.")} <a href="{asset}{video["video"]}">{L("영상 파일 열기", "Open video file")} ↗</a></p></dialog>'
 
+    def publication(detail=False):
+        paper_title=L('머신러닝을 이용한 자세 분석 기반 축구 드리블 평가 프로그램 개발','Development of a Machine Learning-Based Pose Analysis Program for Evaluating Soccer Dribbling')
+        authors=L('신현석 · <strong>박지우</strong> · 김보은 · 이선경','Hyunsek Shin · <strong>Jiwoo Park</strong> · Boeun Kim · Sunkyoung Lee')
+        venue=L('대한체육학회지','Journal of the Korean Society of Physical Education')
+        society=L('대한체육학회','Korean Society of Sport and Exercise Sciences')
+        icon='<svg viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14l8 8v26H5V2Z"/><path d="M19 2v9h8M10 18h12M10 24h12M10 30h7"/></svg>'
+        action=(f'<a href="{home}#publications">{L("논문 목록", "Publications")} ↗</a>' if detail else f'<a href="projects/soccer-analysis.html">{L("연구 프로젝트 보기", "Explore the research project")} ↗</a>')
+        return f'<section class="publications section-wrap" id="publications" aria-labelledby="publications-title"><div class="section-heading"><h2 id="publications-title">{L("논문", "Publications")}</h2></div><article class="publication-card"><div class="paper-icon">{icon}</div><div class="publication-copy"><span class="publication-status">{L("게재 승인 · 게재 대기", "Accepted · Awaiting publication")}</span><h3>{paper_title}</h3><p class="publication-authors">{authors}</p><p class="publication-venue">{venue}<span>{society}</span></p><div class="publication-links">{action}</div></div></article></section>'
+
     def trophy():
         return '<span class="award-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5c0 4-2 6-5 6S7 12 7 8V3Z"/><path d="M7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 14v5m-4 2h8m-7-2h6"/></svg></span>'
 
@@ -209,8 +222,8 @@ def render(lang, slug=None):
     if not project:
         body=f'''<section class="hero" aria-labelledby="hero-title"><img class="hero-photo" src="{asset}hero.jpg" srcset="{asset}hero-mobile.jpg 1600w, {asset}hero.jpg 3600w" sizes="100vw" alt="{L('산과 호수 위에서 패러글라이딩을 즐기는 박지우','Jiwoo paragliding above mountains and a lake')}" width="3600" height="3150" fetchpriority="high"><div class="hero-introduction"><p class="hero-identity">{L('박지우','Jiwoo Park')} <span>AI / ML Developer</span></p><h1 id="hero-title">{t(content.HOME['headline'])}</h1></div><div class="hero-bottom"><a class="hero-scroll" href="#about">{L('아래로 둘러보기','Take a look around')} <span aria-hidden="true">↓</span></a><button class="motion-toggle" data-motion-toggle aria-pressed="false" type="button"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('움직임 멈추기','Pause motion')}</span></button></div></section>
 <section class="about section-wrap" id="about" aria-labelledby="about-title"><div class="companion" data-companion><div class="companion-stage"><img class="companion-placeholder" src="{asset}companion-fallback.svg" alt="{L('컴퓨터 앞에서 작업하는 작은 강아지','A little dog working at a computer')}" width="600" height="450" loading="lazy"><canvas aria-hidden="true"></canvas><span class="companion-bubble" data-companion-status role="status"></span></div><div class="companion-caption"><span>{L('작은 작업실에서.','At the little desk.')}</span><button type="button" data-companion-greet hidden>{L('인사하기','Say hello')} <span aria-hidden="true">✳</span></button></div></div><div class="about-copy"><span class="eyebrow">{L('안녕하세요, 박지우입니다.','A little about Jiwoo.')}</span><h2 id="about-title">{t(content.HOME['about_title'])}</h2>''' + ''.join(f'<p>{t(p)}</p>' for p in content.HOME['about']) + f'''</div>{technologies()}</section>
-<section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in PROJECTS[:5]) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in PROJECTS[5:]) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
-<section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
+<section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in FEATURED) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in OTHER) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
+{publication()}<section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
         rows=[
             ('2026-12-03',L('팀 수상','Team award'),L('AI 비전 기반 통합 노광공정 시스템 · 은상','AI vision-based integrated lithography system · Silver Award'),
              L('단국대학교 공과대학 · 2026 캡스톤디자인(종합설계) 경진대회 · autoalign 팀','Dankook University College of Engineering · 2026 Capstone Design Competition · Team autoalign'),
@@ -264,6 +277,7 @@ def render(lang, slug=None):
         p=project
         demo_link=f'<a href="#demo">{L("영상으로 보기","Watch the demo")} ↓</a>' if p.get('showcase') or p.get('etri') or p.get('aligner') else ''
         body=f'<section class="case-header section-wrap"><a href="{home}#work" class="back-link">← {L("모든 프로젝트","All projects")}</a><div class="case-heading-meta"><span>{t(p["category"])}</span><span>{t(p["period"])}</span></div><h1 class="case-title editorial-title">{t(p["title"])}</h1>{capstone_badge(p)}<p class="case-subtitle">{t(p["subtitle"])}</p><div class="case-hero-links">{demo_link}{external(L("프로젝트 코드","Project code"),p["repo"])}<a href="#problem">{L("나의 기여 살펴보기","Explore my contribution")} ↓</a></div></section>'
+        if p['slug']=='soccer-analysis': body+=publication(detail=True)
         if p.get('affiliation'):
             body+=f'<div class="case-affiliation section-wrap">{affiliation(p)}</div>'
         if p.get('etri'):
