@@ -56,9 +56,9 @@ PROJECT = {'slug': 'etri-music',
                        'motion and descriptions against the same intervals. The viewer below presents actual '
                        'stage outputs.'}]},
  {'id': 'grounding-challenge',
-  'label': {'ko': '난제 1 · 공연 단위 그라운딩', 'en': 'Challenge 1 · Performance-level grounding'},
-  'title': {'ko': '음악이 들리는 구간을 하나의 공연으로 정리하려면?',
-            'en': 'How do music intervals become performance intervals?'},
+  'label': {'ko': '난제 1 · 긴 영상에서 실제 공연 구간 찾기', 'en': 'Challenge 1 · Finding performances in long videos'},
+  'title': {'ko': '음악이 나온다고 모두 공연 장면일까?',
+            'en': 'Does music always mean a performance is happening?'},
   'paragraphs': [{'ko': '먼저 오디오에서 음악으로 분류된 구간을 후보로 만들고 길이 조건을 적용했습니다. 가까운 후보를 합쳐 짧게 나뉜 검출 구간을 후속 판정에 사용할 수 '
                         '있게 정리했습니다.',
                   'en': 'Music-labeled audio intervals become candidates, with duration filtering and '
