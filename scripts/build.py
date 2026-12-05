@@ -196,10 +196,10 @@ def render(lang, slug=None):
 <section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in PROJECTS[:5]) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in PROJECTS[5:]) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
 <section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
         rows=[
-            ('2026',L('팀 수상','Team award'),L('로봇학습데이터 구축 파이프라인 · 장려상','Robot Learning Data Pipeline · Encouragement Award'),
+            ('2026-11-27',L('팀 수상','Team award'),L('로봇학습데이터 구축 파이프라인 · 장려상','Robot Learning Data Pipeline · Encouragement Award'),
              L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
              'projects/video-motion.html',L('프로젝트 보기','View project'),False),
-            ('2026',L('팀 수상','Team award'),L('단짠 · 최우수상','Danzzan · Top Excellence Award'),
+            ('2026-11-27',L('팀 수상','Team award'),L('단짠 · 최우수상','Danzzan · Top Excellence Award'),
              L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
              'projects/danzzan.html',L('프로젝트 보기','View project'),False),
             (None,L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA 바이브 부트캠프 1기','Pre-SKALA Vibe Bootcamp — Cohort 1'),
@@ -214,11 +214,25 @@ def render(lang, slug=None):
              asset+'aws-agentic-ai.pdf',L('수료증','Certificate'),True),
             ('2026-07-22',L('교육 수료','Course completed'),'Generative AI Essentials on AWS','Amazon Web Services',
              asset+'aws-generative-ai.pdf',L('수료증','Certificate'),True)]
-        for date,kind,name,issuer,url,action_label,new_tab in rows:
-            attrs=' target="_blank" rel="noopener noreferrer"' if new_tab else ''
-            action=f'<a href="{url}"{attrs} aria-label="{esc(name)} · {action_label}{L(" (새 탭)"," (new tab)") if new_tab else ""}">{action_label} <span aria-hidden="true">↗</span></a>' if url else ''
-            date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
-            body+=f'<article class="credential-row"><div class="credential-meta"><span class="credential-kind">{kind}</span>{date_markup}</div><div class="credential-copy"><h3>{name}</h3><p>{issuer}</p></div>{action}</article>'
+        groups=[('awards',L('수상','Awards'),[rows[1],rows[0],rows[3]]),
+                ('qualifications',L('자격','Qualifications'),[rows[4]]),
+                ('education',L('교육','Education'),[rows[2],rows[5],rows[6]])]
+        for group_id,group_title,entries in groups:
+            body+=f'<section class="credential-group" aria-labelledby="{group_id}-title"><h3 id="{group_id}-title" class="credential-group-title">{group_title}</h3>'
+            for date,kind,name,issuer,url,action_label,new_tab in entries:
+                attrs=' target="_blank" rel="noopener noreferrer"' if new_tab else ''
+                action=f'<a href="{url}"{attrs} aria-label="{esc(name)} · {action_label}">{action_label} <span aria-hidden="true">↗</span></a>' if url else ''
+                date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
+                title=name
+                description=issuer
+                if group_id=='awards':
+                    project_name,award=name.rsplit(' · ',1)
+                    title=award
+                    description=f'<span class="credential-project">{project_name}</span>{issuer}'
+                elif group_id=='education' and not date:
+                    description=issuer
+                body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4>{title}</h4><p>{description}</p></div>{action}</article>'
+            body+='</section>'
         body+=f'''</div></section><section class="contact contact-refresh section-wrap" id="contact" aria-labelledby="contact-title">
 <div class="contact-intro"><h2 id="contact-title">Let’s talk.</h2><p class="contact-invitation">{L('함께 만들고 싶은 것이 있다면,<br>편하게 이야기해요.','Have something in mind?<br>I’d love to hear about it.')}</p><p class="contact-context">{L('AI 연구와 서비스 개발,<br>그리고 함께할 기회에 관해.','About AI research, software,<br>and opportunities to work together.')}</p></div>
 <div class="contact-letter"><div class="letter-top"><div class="letter-recipient"><span>{L('받는 사람','To')}</span><strong>{L('박지우','Jiwoo Park')}</strong><small>AI / ML Developer</small></div><div class="letter-stamp" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M12 29 53 12 36 53 29 35 12 29Z"/><path d="m29 35 24-23M29 35l-4 11 11 7"/></svg><span>JIWOO</span></div></div>

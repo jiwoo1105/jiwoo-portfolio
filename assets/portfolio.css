@@ -454,3 +454,8 @@ body:has(.field-video-dialog[open]){overflow:hidden}
 
 /* Project awards: theme-aware and compact. */
 .capstone-badge{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;padding:9px 13px;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;line-height:1.6;word-break:keep-all}.capstone-badge>span:first-child{color:var(--blue);font-size:18px}.capstone-badge strong{color:var(--blue);font-weight:650}.case-header .capstone-badge{margin-top:22px}
+
+/* Credentials grouped by purpose, with award names as the visual headline. */
+.credential-group+.credential-group{margin-top:56px}.credential-group-title{font-size:18px;font-weight:600;color:var(--body-copy);margin:0;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.credential-entry .credential-copy h4{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.35;margin:0 0 12px;color:var(--ink);letter-spacing:-.035em}.credential-entry .credential-project{display:block;font-size:17px;color:var(--ink);margin-bottom:5px}.credential-entry .credential-meta{align-self:start;padding-top:7px}.credential-entry{padding-block:30px}.credential-entry .credential-copy p{margin:0;line-height:1.8}
+@media(max-width:700px){.credential-entry{grid-template-columns:1fr;gap:12px;padding-block:25px}.credential-entry>a{justify-self:start}.credential-entry .credential-meta{padding:0}.credential-entry .credential-project{font-size:15px}.credential-group+.credential-group{margin-top:36px}}
