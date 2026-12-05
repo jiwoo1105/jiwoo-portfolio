@@ -34,19 +34,27 @@ PROJECT = {'slug': 'etri-music',
              'en': 'Video + SMPL mesh + motion NPZ + annotation JSON'},
             False)],
  'sections': [{'id': 'problem',
-  'label': {'ko': '프로젝트 소개', 'en': 'Project overview'},
-  'title': {'ko': '긴 공연 영상에서 학습에 사용할 모션 데이터셋을 구축했습니다.',
-            'en': 'Building motion datasets from long performance videos.'},
-  'paragraphs': [{'ko': 'ETRI 연구과제로 DMZ 공연 영상과 유튜브 공연 영상 5편을 처리했습니다. 긴 영상에서 공연을 찾고, 공연자의 자세를 추적한 뒤, 모션을 정제하고 '
-                        '클립별 설명을 붙여 데이터셋으로 묶는 작업입니다.',
-                  'en': 'This ETRI research project processed DMZ concert footage and five YouTube '
-                        'performance videos, connecting performance detection, pose tracking, motion '
-                        'refinement and clip annotations.'},
-                 {'ko': '전체 파이프라인을 구현하고 각 단계의 출력을 연결했습니다. 최종 결과는 원본 클립, SMPL 메쉬 영상, 모션 NPZ, 어노테이션 JSON으로 '
-                        '구성하며, 아래 영상에서 G010 구간의 실제 처리 결과를 확인할 수 있습니다.',
-                  'en': 'I implemented the end-to-end pipeline and connected its outputs. Each final clip '
-                        'contains source video, a SMPL mesh video, motion NPZ and annotation JSON. The stage '
-                        'viewer shows actual outputs from G010.'}]},
+ 'label': {'ko': '프로젝트 소개', 'en': 'Project overview'},
+ 'title': {'ko': '영상 속 사람의 움직임을 AI가 배울 수 있는 데이터로 바꿉니다.',
+           'en': 'Turning human movement in video into data that AI can learn from.'},
+ 'paragraphs': [{'ko': '사람의 동작을 생성하는 AI를 연구하려면, 움직임 자체와 그 움직임을 설명하는 문장이 연결된 학습 데이터가 필요합니다. 공연 영상에는 다양한 동작이 '
+                       '담겨 있지만, 영상 파일만으로는 사람별 움직임이나 동작이 이어지는 구간을 바로 학습에 활용하기 어렵습니다.',
+                 'en': 'Research on AI that generates human motion needs training data pairing movement with '
+                       'descriptions. Performance videos contain varied movements, but raw video alone does '
+                       'not provide usable person-level motion or continuous motion intervals.'},
+                {'ko': '이 ETRI 연구과제는 일반 공연 영상에서 필요한 구간을 찾고, 사람의 움직임을 3D 모션으로 추출한 뒤 설명을 붙여 학습용 데이터셋으로 만드는 것을 '
+                       '목표로 했습니다. 이미 촬영된 영상을 재활용하고 반복적인 구간 탐색과 데이터 정리 작업을 자동화해, 모션 생성 모델 연구에 활용할 데이터 기반을 '
+                       '마련하는 데 의미가 있습니다.',
+                 'en': 'This ETRI research project aimed to find relevant intervals in ordinary performance '
+                       'footage, extract human movement as 3D motion and attach descriptions to form a '
+                       'training dataset. Reusing recorded footage and automating repeated selection and '
+                       'organization tasks creates a data foundation for motion-generation research.'},
+                {'ko': '저는 공연 구간 탐색부터 인물 추적, 모션 보완, 클립 선택과 어노테이션까지 전체 파이프라인을 구현했습니다. 영상과 움직임, 설명이 같은 구간을 '
+                       '가리키도록 연결하고 검수했으며, 아래에서 단계별 실제 결과를 확인할 수 있습니다.',
+                 'en': 'I implemented the end-to-end pipeline, from performance grounding and tracking to '
+                       'motion refinement, clip selection and annotation. I connected and checked video, '
+                       'motion and descriptions against the same intervals. The viewer below presents actual '
+                       'stage outputs.'}]},
  {'id': 'grounding-challenge',
   'label': {'ko': '난제 1 · 공연 단위 그라운딩', 'en': 'Challenge 1 · Performance-level grounding'},
   'title': {'ko': '음악이 들리는 구간을 하나의 공연으로 정리하려면?',

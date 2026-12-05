@@ -276,7 +276,7 @@ def render(lang, slug=None):
             body+=f'<div class="motion-facts section-wrap"><div class="case-summary-panel"><h2>{L("실험 범위와 나의 역할","Scope & my contribution")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
         else:
             body+='<div class="case-at-a-glance section-wrap"><div>'+media(p,True)+f'</div><div class="case-summary-panel"><h2>{L("프로젝트 한눈에 보기","At a glance")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
-        body+=f'<div class="case-layout section-wrap"><nav class="case-nav" aria-label="{L("프로젝트 목차","Case study sections")}"><span>{L("이 프로젝트의 이야기","In this case study")}</span>'+''.join(f'<a href="#{s["id"]}">{t(s["label"])}</a>' for s in p['sections'])+f'<a href="#sources">{L("코드와 근거","Code & evidence")}</a></nav><div class="case-content">'
+        body+=f'<div class="case-layout section-wrap"><nav class="case-nav" aria-label="{L("프로젝트 목차","Case study sections")}"><span>{L("이 프로젝트의 이야기","In this case study")}</span>'+''.join(f'<a href="#{s["id"]}">{t(s["label"])}</a>' for s in p['sections'])+(f'<a href="#sources">{L("코드와 근거","Code & evidence")}</a>' if not p.get('etri') else '')+'</nav><div class="case-content">'
         for s in p['sections']:
             body+=''.join(f'<span class="case-anchor" id="{alias}"></span>' for alias in s.get('aliases', []))
             body+=f'<section class="case-block" id="{s["id"]}"><h2>{t(s["label"])}</h2><div class="case-text"><h3>{t(s["title"])}</h3>'
@@ -306,7 +306,9 @@ def render(lang, slug=None):
             body+='</div></section>'
             if p.get('etri') and s['id']=='problem':
                 body+=render_etri(lang, asset, etri.STAGES, ROOT)
-        body+=f'<section class="case-block" id="sources"><h2>{L("코드와 근거","Code & evidence")}</h2><div class="case-text"><h3>{L("구현과 판단의 근거를 함께 남깁니다.","The implementation and the evidence behind it.")}</h3><p>{p["stack"]}</p><div class="case-links">'+''.join(external(label,url) for label,url in p['links'])+f'</div><p class="source-note">{t(p["review_note"]) if p.get("review_note") else L("2026.11.03 검토 · 개인 기여와 팀 성과, 완료한 실험과 진행 중인 연구를 구분했습니다.","Reviewed 3 November 2026 · Personal contributions, team outcomes, completed experiments, and ongoing research are distinguished.")}</p></div></section></div></div>'
+        if not p.get('etri'):
+            body+=f'<section class="case-block" id="sources"><h2>{L("코드와 근거","Code & evidence")}</h2><div class="case-text"><h3>{L("구현과 판단의 근거를 함께 남깁니다.","The implementation and the evidence behind it.")}</h3><p>{p["stack"]}</p><div class="case-links">'+''.join(external(label,url) for label,url in p['links'])+f'</div><p class="source-note">{t(p["review_note"]) if p.get("review_note") else L("2026.11.03 검토 · 개인 기여와 팀 성과, 완료한 실험과 진행 중인 연구를 구분했습니다.","Reviewed 3 November 2026 · Personal contributions, team outcomes, completed experiments, and ongoing research are distinguished.")}</p></div></section>'
+        body+='</div></div>'
         next_p=PROJECTS[(PROJECTS.index(p)+1)%len(PROJECTS)]
         body+=f'<section class="next-project section-wrap"><a href="{next_p["slug"]}.html"><span>{L("다음 프로젝트","Next project")}</span><h2>{t(next_p["title"])}</h2></a><a href="{next_p["slug"]}.html" aria-label="{esc(t(next_p["title"]))}">↗</a></section>'
     dialogs=''.join(field_video_dialog(p) for p in ([project] if project else PROJECTS) if p.get('field_video'))
