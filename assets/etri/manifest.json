@@ -1,0 +1,207 @@
+{
+  "description": "Web edits of G010 pipeline demonstration and actual saved stage outputs. Silent H.264, no generated motion.",
+  "overview": "10-second six-panel overview; selected mesh video fills Data cleaning panel.",
+  "source_demo": "ETRI_DMZ_G010_데모_메쉬클리핑_최종.mp4",
+  "source_sha256": "1dcf2335e3050a37d0880446f770c187d69d01e925016c4fe1317c0ca41fed4d",
+  "files": [
+    {
+      "file": "annotation.mp4",
+      "sha256": "c397ae8c285f6bf09ed7ecb425b2e7293bdc7c601aee50425f10773c9527ff5e",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "14.000000",
+        "size": "186042"
+      }
+    },
+    {
+      "file": "clips.mp4",
+      "sha256": "b8101dc785420f9913b29e329fe0d2187fcde6601ee6b835c18b7bbf1064aebe",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "25.000000",
+        "size": "6671974"
+      }
+    },
+    {
+      "file": "fill.mp4",
+      "sha256": "dec242db41861a869a9eecdf3a7fa9a39e85fdb0c36f2300d32ea1b2a45bff5a",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 360
+        }
+      ],
+      "format": {
+        "duration": "7.500000",
+        "size": "694328"
+      }
+    },
+    {
+      "file": "full-demo.mp4",
+      "sha256": "561f989b6c0e5fbc17ba4299e931cf98f4aa6e52d78d4ed37d0d49874ff7d61c",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "348.700000",
+        "size": "42032666"
+      }
+    },
+    {
+      "file": "grounding.mp4",
+      "sha256": "45e2b4456a01d02cbbbdfbb4323eb5385b8745ea89338096d0a36e172f34053c",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.000000",
+        "size": "1632693"
+      }
+    },
+    {
+      "file": "mesh.mp4",
+      "sha256": "79cfaf52c31399baca977e57da4b5aaf412ee96d8e46d74955ef135cc0c447e4",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "4166441"
+      }
+    },
+    {
+      "file": "original.mp4",
+      "sha256": "f8b87b685ae6bf5f11e7b74c9abd450ba51cc15060386b87a82c7334a431cf92",
+      "programs": [],
+      "stream_groups": [
+        {
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 1280,
+              "height": 720
+            },
+            {}
+          ]
+        }
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        },
+        {}
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "6191126"
+      }
+    },
+    {
+      "file": "overview.mp4",
+      "sha256": "1412ceb4e10a7d7b4f5a1746dd3f423eec0b6bf6e97d1976a584bbc6b31add41",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "2363644"
+      }
+    },
+    {
+      "file": "roi.mp4",
+      "sha256": "1bf4915a99ad4d968de76b68be75942785077da4cfe0aa3589042fc359829d47",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "3888869"
+      }
+    },
+    {
+      "file": "smoothing.mp4",
+      "sha256": "0473589cd533a76e33e1895777486f851cd8192ab7a7a2168a96dd501a9e7d90",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 534
+        }
+      ],
+      "format": {
+        "duration": "4.000000",
+        "size": "1053865"
+      }
+    },
+    {
+      "file": "tracking.mp4",
+      "sha256": "0e38b6c490f50609606caff735bfcb22a5a169d580710fa623de68735b95e4c1",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "4205785"
+      }
+    }
+  ]
+}

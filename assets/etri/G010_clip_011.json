@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "clip_id": "G010_clip_011",
+  "video_id": "DMZ2020_CENTER",
+  "performance_id": "G010",
+  "time": {
+    "start_sec": 3696.4928,
+    "end_sec": 3699.696,
+    "duration_sec": 3.2032,
+    "fps": 29.97002997002997,
+    "num_frames": 96
+  },
+  "labels": {
+    "performance": {
+      "genre": "Dance",
+      "gender": "female"
+    },
+    "clip": {
+      "num_performers": 4,
+      "track_ids": [
+        6,
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  "captions": [
+    "Four female performers perform a dance-pop song on stage.",
+    "On stage, four women deliver a dance-pop performance together.",
+    "The four female performers are onstage performing a dance-pop track."
+  ],
+  "files": {
+    "video": "video.mp4",
+    "smpl_mesh": "smpl_mesh.mp4",
+    "motion": "motion.npz"
+  }
+}

@@ -1,0 +1,51 @@
+/* ETRI case study: actual outputs first, with the existing site typography and theme. */
+#etri-music .preview-media{aspect-ratio:16/9;background:#101114}
+#etri-music .preview-media video{object-fit:contain}
+.etri-project{padding-top:44px}
+.etri-intro,.etri-pipeline,.etri-delivery{margin-bottom:80px}
+.etri-section-heading{margin-bottom:25px;max-width:780px}
+.etri-section-heading h2{font-size:clamp(25px,3vw,38px);font-weight:550;line-height:1.3;letter-spacing:-.045em;word-break:keep-all;margin:0 0 14px}
+.etri-section-heading p,.etri-stage-description{color:var(--muted);font-size:16px;line-height:1.85;word-break:keep-all;margin:0;max-width:750px}
+.etri-film{margin:0;min-width:0}
+.etri-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101114}
+.etri-film figcaption{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.6;color:var(--muted);padding:12px 0}
+.etri-film figcaption a{flex-shrink:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.etri-intro-note,.etri-note{font-size:14px;line-height:1.8;color:var(--muted);margin:16px 0 0}
+.etri-intro-note a{color:var(--ink);margin-left:12px;text-decoration:underline;text-underline-offset:4px}
+.etri-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:32px 0 0}
+.etri-flow li{min-width:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.etri-flow a{display:flex;flex-direction:column;padding:24px;gap:9px;position:relative;height:100%;transition:background .2s}
+.etri-flow a:hover{background:color-mix(in srgb,var(--blue) 5%,var(--paper))}
+.etri-step-number{font-size:14px;line-height:1.5;font-weight:600;color:var(--blue)}
+.etri-flow strong{font-size:19px;font-weight:550;letter-spacing:-.025em}
+.etri-flow a>span:not(.etri-step-number):not(.etri-flow-arrow){font-size:13px;color:var(--muted);line-height:1.5}
+.etri-flow-arrow{position:absolute;right:22px;top:20px;color:var(--muted)}
+.etri-stage{padding:50px 0 64px;border-top:1px solid var(--line);scroll-margin-top:130px}
+.etri-stage-heading{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;margin-bottom:28px}
+.etri-stage-name{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.etri-stage-heading h2{font-size:clamp(24px,2.4vw,34px);line-height:1.35;font-weight:550;letter-spacing:-.045em;margin:0 0 16px;word-break:keep-all}
+.etri-media-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1040px;margin-left:56px}
+.etri-media-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.etri-stage>.etri-note{margin-left:56px;max-width:850px}
+.etri-annotations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:30px 0 0 56px}
+.etri-annotation{padding:28px;border:1px solid var(--line);min-width:0}
+.etri-annotation h3{font-size:15px;font-weight:600;margin:0 0 20px}
+.etri-annotation dl{margin:0;display:grid;gap:10px}
+.etri-annotation dl>div{display:flex;justify-content:space-between;gap:15px;font-size:15px;line-height:1.5}
+.etri-annotation dt{color:var(--muted)}.etri-annotation dd{margin:0}
+.etri-caption-arrow{display:block;color:var(--blue);font-size:24px;margin:14px 0}
+.etri-annotation blockquote{font-size:clamp(19px,1.6vw,24px);line-height:1.5;font-weight:450;letter-spacing:-.025em;margin:0 0 24px}
+.etri-annotation details{border-top:1px solid var(--line);padding-top:16px}
+.etri-annotation summary{cursor:pointer;font-size:13px;min-height:32px}
+.etri-annotation pre{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0;max-width:100%}
+.etri-delivery{border-top:1px solid var(--line);padding-top:50px}
+.etri-file-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.etri-file-list>div{border-top:1px solid var(--line);padding:22px 0}
+.etri-file-list code{font-size:17px;color:var(--blue)}
+.etri-file-list p{font-size:14px;color:var(--muted);line-height:1.7;margin:9px 0 0}
+@media(max-width:800px){.etri-media-pair,.etri-annotations{grid-template-columns:1fr}.etri-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.etri-media-grid,.etri-annotations,.etri-stage>.etri-note{margin-left:0}.etri-stage{scroll-margin-top:145px}.etri-project{padding-top:28px}.etri-stage-heading{grid-template-columns:32px minmax(0,1fr)}}
+@media(max-width:480px){.etri-flow a{padding:18px 14px}.etri-flow strong{font-size:16px}.etri-flow a>span:not(.etri-step-number):not(.etri-flow-arrow){font-size:12px}.etri-flow-arrow{right:14px;top:15px}.etri-stage{padding:32px 0 40px}.etri-section-heading p,.etri-stage-description{font-size:14px;line-height:1.8}.etri-film figcaption{font-size:12px}.etri-annotation{padding:20px}.etri-file-list{grid-template-columns:1fr}.etri-intro,.etri-pipeline,.etri-delivery{margin-bottom:48px}.etri-intro-note a{display:block;margin-left:0}.etri-stage-heading h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.etri-flow a{transition:none}}
+/* The overview has its own 16:9 frame; don't inherit the square illustration grid. */
+.home #etri-music .project-visual{display:block;aspect-ratio:auto;align-self:center;background:none}
+.home #etri-music .project-visual figcaption{text-align:left;margin-top:12px}
