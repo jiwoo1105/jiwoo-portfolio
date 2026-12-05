@@ -181,10 +181,11 @@ PROJECT = {'slug': 'mask-aligner',
                'label': {'ko': '결과와 배운 점', 'en': 'Results & learning'},
                'title': {'ko': '모델을 고르는 것보다, 장비에서 멈추지 않게 잇는 일이 더 많았습니다.',
                          'en': 'Choosing models mattered less than keeping the rig from stopping.'},
-               'paragraphs': [{'ko': '2026-12-04 연속 운전에서 웨이퍼가 사람 개입 없이 다음 장으로 이어졌고, #6을 정렬하는 약 68초 동안 이송부는 #7을 꺼내 '
-                                     '각도 측정까지 마쳤습니다. 정렬 오차는 영상 px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) 경진대회에서 은상을 받았습니다.',
-                               'en': 'In the 4 December 2026 run, wafers continued without intervention; while '
-                                     '#6 was aligned for about 68 s, the arm fetched and measured #7. Values are '
+               'paragraphs': [{'ko': '2026-12-04 연속 운전에서 웨이퍼가 사람 개입 없이 다음 장으로 이어졌습니다. 한 장을 정밀 정렬하는 1분 남짓한 시간 동안 '
+                                     '이송부는 다음 웨이퍼를 꺼내 각도까지 재 두었다가, 정렬이 끝나자마자 바로 넘겼습니다. 정렬 오차는 영상 px 기준이며 μm 물리 교정은 다음 과제입니다. 팀은 2026 캡스톤디자인(종합설계) 경진대회에서 은상을 받았습니다.',
+                               'en': 'In the 4 December 2026 run, wafers continued without intervention. During the '
+                                     'minute or so one wafer spends in fine alignment, the arm fetched the next one and '
+                                     'measured its angle, handing it over as soon as alignment ended. Errors are in '
                                      'image pixels; μm calibration is future work. The team received the Silver '
                                      'Award at the 2026 Capstone Design Competition.'},
                               {'ko': '모델 하나의 정확도보다, 합성 데이터에서 실장비로 넘어갈 때 무엇이 깨지는지와 가려짐처럼 장비에서만 생기는 상황을 '
@@ -198,9 +199,9 @@ PROJECT = {'slug': 'mask-aligner',
                                      'visible from the code alone. I completed the continuous run by narrowing down '
                                      'where it stopped using rig logs and the live screen together.'}],
                'image': 'aligner/overlap-ko.png', 'image_en': 'aligner/overlap-en.png',
-               'image_alt': {'ko': '실장비 화면 녹화의 단계 전환 시각으로 그린 겹침 타임라인. #6 정밀 얼라인(144–212초)과 #7 가져오기·각도 측정이 겹칩니다.',
+               'image_alt': {'ko': '실장비 화면 녹화의 단계 전환 시각으로 그린 겹침 타임라인. 한 장의 정밀 얼라인과 다음 장의 가져오기·각도 측정이 동시에 진행됩니다.',
                              'en': 'Overlap timeline drawn from stage changes in the rig recording: fine alignment '
-                                   'of #6 (144–212 s) overlaps fetching and measuring #7.'}}],
+                                   'of one wafer runs alongside fetching and measuring the next.'}}],
  'links': [({'ko': '프로젝트 저장소', 'en': 'Project repository'}, REPO),
            ({'ko': '통합 스테이션 설명', 'en': 'Integrated station notes'}, REPO + '/blob/main/docs/station.md'),
            ({'ko': '장비 인계 자료', 'en': 'Rig handover notes'}, REPO + '/blob/main/docs/handover-2026-11-20.md')],
@@ -237,13 +238,13 @@ STAGES = [
  {'id': 'fine-align', 'number': '05', 'short': {'ko': '검출·추적 정렬', 'en': 'Detect & track'},
   'title': {'ko': '정밀 얼라인 · ×3', 'en': 'Fine alignment · ×3'},
   'heading': {'ko': 'YOLO로 키를 찾고, 가려져도 추적하며 θ → X·Y를 맞춥니다.', 'en': 'Find keys with YOLO, track through overlap, correct θ then X·Y.'},
-  'description': {'ko': '왼쪽은 운전 화면의 정밀 카메라를 확대한 것입니다. 이 시간 동안 이송부는 다음 웨이퍼 #7을 가져와 각도를 잽니다.',
-                  'en': 'The left side zooms into the HMI’s fine camera. Meanwhile, the transfer arm fetches wafer #7 and measures its angle.'},
+  'description': {'ko': '왼쪽은 운전 화면의 정밀 카메라를 확대한 것입니다. 이 시간 동안 이송부는 다음 웨이퍼를 가져와 각도를 잽니다.',
+                  'en': 'The left side zooms into the HMI’s fine camera. Meanwhile, the transfer arm fetches the next wafer and measures its angle.'},
   'media': [{'file': 'aligner/fine-align.mp4', 'poster': 'aligner/fine-align.jpg', 'label': {'ko': '정밀 얼라인 · 3배속', 'en': 'Fine alignment · 3× speed'}}]},
  {'id': 'finish', 'number': '06', 'short': {'ko': '완료 → 다음 장', 'en': 'Next wafer'},
   'title': {'ko': 'ALIGN FINISH · ×3', 'en': 'ALIGN FINISH · ×3'},
   'heading': {'ko': '끝나면 바로 다음 웨이퍼를 넘깁니다.', 'en': 'When done, the next wafer goes straight in.'},
-  'description': {'ko': '#6 완료(1.29px) 후 마스크 판을 올리고 정밀 X·Y를 원위치로 돌린 뒤, 미리 각도를 재 둔 #7을 바로 이송합니다.',
-                  'en': 'After #6 finishes (1.29 px), the mask plate rises, fine X·Y return, and the pre-measured #7 is sent in.'},
+  'description': {'ko': '정렬이 끝나면 마스크 판을 올리고 정밀 X·Y를 원위치로 돌린 뒤, 미리 각도를 재 둔 다음 웨이퍼를 바로 이송합니다.',
+                  'en': 'When alignment ends, the mask plate rises, fine X·Y return, and the pre-measured next wafer is sent in.'},
   'media': [{'file': 'aligner/finish.mp4', 'poster': 'aligner/finish.jpg', 'label': {'ko': '완료와 다음 장 · 3배속', 'en': 'Finish & next wafer · 3× speed'}}]},
 ]
