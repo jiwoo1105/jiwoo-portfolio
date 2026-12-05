@@ -157,9 +157,15 @@ def render(lang, slug=None):
         video=p['field_video']; ident='field-video-'+p['slug']
         return f'<dialog class="field-video-dialog" id="{ident}" aria-labelledby="{ident}-title" aria-describedby="{ident}-description"><div class="field-video-header"><div><span class="eyebrow">DANZZAN × Npay</span><h2 id="{ident}-title">{t(video["title"])}</h2></div><button type="button" data-close-video aria-label="{L("영상 닫기", "Close video")}" autofocus>×</button></div><video controls playsinline preload="none" poster="{asset}{video["poster"]}" data-src="{asset}{video["video"]}" aria-label="{esc(t(video["title"]))}"></video><div class="field-video-caption"><p id="{ident}-description">{t(video["description"])}</p><span>{L("현장 영상 · 무음", "On-site footage · No audio")}</span></div><p class="field-video-error" role="status" hidden>{L("영상을 불러오지 못했습니다.", "The video could not be loaded.")} <a href="{asset}{video["video"]}">{L("영상 파일 열기", "Open video file")} ↗</a></p></dialog>'
 
+    def capstone_badge(p):
+        award=content.CAPSTONE_AWARDS.get(p['slug'])
+        if not award: return ''
+        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{L("2026 캡스톤페스티벌", "2026 Capstone Festival")} · <strong>{t(award)}</strong></span></p>'
+
     def card(p, featured=True):
         url=f'projects/{p["slug"]}.html'
         result=f'<article id="{p["slug"]}" class="project-card {"project-card-featured" if featured else "project-card-small"}">{media(p)}<div class="project-card-copy"><div class="project-card-meta"><span>{t(p.get("team",p["category"]))}</span><span>{t(p["period"])}</span></div><h3><a href="{url}">{t(p["title"])}<span aria-hidden="true">↗</span></a></h3><p class="project-summary">{t(content.SUMMARIES[p["slug"]])}</p>'
+        result+=capstone_badge(p)
         result+=affiliation(p)
         result+=facts(p,compact=not featured,card=True)
         result+=f'<div class="project-card-links"><a href="{url}">{L("프로젝트 읽기","Read the case study")} <span aria-hidden="true">→</span></a>{external("GitHub",p["repo"])}</div></div></article>'
@@ -184,6 +190,12 @@ def render(lang, slug=None):
 <section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in PROJECTS[:4]) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in PROJECTS[4:]) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
 <section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
         rows=[
+            ('2026',L('팀 수상','Team award'),L('로봇학습데이터 구축 파이프라인 · 장려상','Robot Learning Data Pipeline · Encouragement Award'),
+             L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
+             'projects/video-motion.html',L('프로젝트 보기','View project'),False),
+            ('2026',L('팀 수상','Team award'),L('단짠 · 최우수상','Danzzan · Top Excellence Award'),
+             L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
+             'projects/danzzan.html',L('프로젝트 보기','View project'),False),
             (None,L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA 바이브 부트캠프 1기','Pre-SKALA Vibe Bootcamp — Cohort 1'),
              L('AI 에이전트 교육 이수 및 우수교육생 선정','Completed AI agent training and selected as an outstanding participant'),
              None,None,False),
@@ -210,7 +222,7 @@ def render(lang, slug=None):
     else:
         p=project
         demo_link=f'<a href="#demo">{L("영상으로 보기","Watch the demo")} ↓</a>' if p.get('showcase') else ''
-        body=f'<section class="case-header section-wrap"><a href="{home}#work" class="back-link">← {L("모든 프로젝트","All projects")}</a><div class="case-heading-meta"><span>{t(p["category"])}</span><span>{t(p["period"])}</span></div><h1 class="case-title editorial-title">{t(p["title"])}</h1><p class="case-subtitle">{t(p["subtitle"])}</p><div class="case-hero-links">{demo_link}{external(L("프로젝트 코드","Project code"),p["repo"])}<a href="#problem">{L("나의 기여 살펴보기","Explore my contribution")} ↓</a></div></section>'
+        body=f'<section class="case-header section-wrap"><a href="{home}#work" class="back-link">← {L("모든 프로젝트","All projects")}</a><div class="case-heading-meta"><span>{t(p["category"])}</span><span>{t(p["period"])}</span></div><h1 class="case-title editorial-title">{t(p["title"])}</h1>{capstone_badge(p)}<p class="case-subtitle">{t(p["subtitle"])}</p><div class="case-hero-links">{demo_link}{external(L("프로젝트 코드","Project code"),p["repo"])}<a href="#problem">{L("나의 기여 살펴보기","Explore my contribution")} ↓</a></div></section>'
         if p.get('affiliation'):
             body+=f'<div class="case-affiliation section-wrap">{affiliation(p)}</div>'
         if p.get('showcase'):

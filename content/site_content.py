@@ -1249,3 +1249,10 @@ PROJECTS = [{'slug': 'video-motion',
             ({'ko': '현재 단계', 'en': 'Status'},
              {'ko': '약물 정보 분석 프로토타입', 'en': 'Medication-information analysis prototype'},
              False)]}]
+
+
+# User-confirmed awards, 2026-12-06; exact ceremony date not supplied.
+CAPSTONE_AWARDS = {
+    'video-motion': {'ko': '장려상', 'en': 'Encouragement Award'},
+    'danzzan': {'ko': '최우수상', 'en': 'Top Excellence Award'},
+}

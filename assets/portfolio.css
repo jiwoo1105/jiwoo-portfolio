@@ -451,3 +451,6 @@ body:has(.field-video-dialog[open]){overflow:hidden}
 @media(max-width:700px){.case-framing{margin:22px 0;padding:20px 0}.case-framing dd{font-size:14px}.story-support>h4{font-size:20px}}
 
 .robot-preview-link{display:flex;align-items:center;gap:12px;padding:9px;margin-top:10px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}.robot-preview-link:hover{background:var(--soft-blue)}.robot-preview-link img{width:96px;height:64px;object-fit:contain;background:#101722;border-radius:4px}.robot-preview-link small{display:block;color:var(--muted);font-size:12px}.robot-preview-link>span:last-child{margin-left:auto;padding-right:8px}
+
+/* Project awards: theme-aware and compact. */
+.capstone-badge{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;padding:9px 13px;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;line-height:1.6;word-break:keep-all}.capstone-badge>span:first-child{color:var(--blue);font-size:18px}.capstone-badge strong{color:var(--blue);font-weight:650}.case-header .capstone-badge{margin-top:22px}
