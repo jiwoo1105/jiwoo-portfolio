@@ -199,8 +199,7 @@ def render(lang, slug=None):
 
     def card(p, featured=True):
         url=f'projects/{p["slug"]}.html'
-        card_label='' if p['slug']=='video-motion' else f'<span>{t(p.get("team",p["category"]))}</span>'
-        result=f'<article id="{p["slug"]}" class="project-card {"project-card-featured" if featured else "project-card-small"}">{media(p)}<div class="project-card-copy"><div class="project-card-meta">{card_label}<span>{t(p["period"])}</span></div><h3><a href="{url}">{t(p.get("card_title", p["title"]))}<span aria-hidden="true">↗</span></a></h3><p class="project-summary">{t(content.SUMMARIES[p["slug"]])}</p>'
+        result=f'<article id="{p["slug"]}" class="project-card {"project-card-featured" if featured else "project-card-small"}">{media(p)}<div class="project-card-copy"><div class="project-card-meta"><span>{t(p["period"])}</span></div><h3><a href="{url}">{t(p.get("card_title", p["title"]))}<span aria-hidden="true">↗</span></a></h3><p class="project-summary">{t(content.SUMMARIES[p["slug"]])}</p>'
         result+=capstone_badge(p)
         if p['slug']=='soccer-analysis':
             result+=f'<a class="project-publication-badge" href="#publications"><svg viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14l8 8v26H5V2Z"/><path d="M19 2v9h8M10 18h12M10 24h12M10 30h7"/></svg><span><strong>{L("대한체육학회지 게재 승인", "Accepted · Journal of the Korean Society of Physical Education")}</strong><small>{L("KCI 등재지 · 게재 대기", "KCI-indexed journal · Awaiting publication")}</small></span><span aria-hidden="true">↗</span></a>'
