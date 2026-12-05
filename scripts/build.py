@@ -166,7 +166,7 @@ def render(lang, slug=None):
     def capstone_badge(p):
         award=content.CAPSTONE_AWARDS.get(p['slug'])
         if not award: return ''
-        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{L("2026 캡스톤페스티벌", "2026 Capstone Festival")} · <strong>{t(award)}</strong></span></p>'
+        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{L("SW중심대학사업단", "SW-Centered University Program")} · <strong>{t(award)}</strong></span></p>'
 
     def card(p, featured=True):
         url=f'projects/{p["slug"]}.html'
@@ -230,6 +230,7 @@ def render(lang, slug=None):
                     title=award
                     description=f'<span class="credential-project">{project_name}</span>{issuer}'
                 elif group_id=='education' and not date:
+                    title=name+f'<span class="education-honor">{L("Pre-SKALA 우수교육생", "Pre-SKALA Outstanding Participant")}</span>'
                     description=issuer
                 body+=f'<article class="credential-row credential-entry"><div class="credential-meta">{date_markup}</div><div class="credential-copy"><h4>{title}</h4><p>{description}</p></div>{action}</article>'
             body+='</section>'
