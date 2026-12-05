@@ -20,7 +20,6 @@ PROJECT = {'slug': 'mask-aligner',
  'aligner': True,
  'title': {'ko': 'AI 비전 기반 통합 노광공정 시스템', 'en': 'AI vision-based integrated lithography system'},
  'category': {'ko': '비전·제어 · 캡스톤디자인', 'en': 'Vision & control · Capstone design'},
- 'team': {'ko': 'autoalign 7인 팀 · 캡스톤디자인', 'en': 'Team autoalign (7) · Capstone design'},
  'period': {'ko': '2026.10–2026.12 · 완료', 'en': 'Oct–Dec 2026 · Completed'},
  'subtitle': {'ko': '웨이퍼를 꺼내 각도를 맞추고 마스크 키 아래에서 정렬하는 과정을, 사람 손 없이 연속으로 돌아가게 만들었습니다.',
               'en': 'Making wafer pickup, angle correction and alignment under the mask keys run '
