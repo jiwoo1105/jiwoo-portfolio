@@ -184,7 +184,7 @@ def render(lang, slug=None):
 <section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in PROJECTS[:4]) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in PROJECTS[4:]) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
 <section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
         rows=[
-            ('2026-11',L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA AI 부트캠프','Pre-SKALA AI Bootcamp'),
+            (None,L('우수교육생 선정','Outstanding participant'),L('Pre-SKALA 바이브 부트캠프 1기','Pre-SKALA Vibe Bootcamp — Cohort 1'),
              L('AI 에이전트 교육 이수 및 우수교육생 선정','Completed AI agent training and selected as an outstanding participant'),
              None,None,False),
             ('2026-08-22',L('팀 수상','Team award'),L('Conquer Health · 벤치마크상','Conquer Health · Benchmark Award'),
@@ -199,7 +199,8 @@ def render(lang, slug=None):
         for date,kind,name,issuer,url,action_label,new_tab in rows:
             attrs=' target="_blank" rel="noopener noreferrer"' if new_tab else ''
             action=f'<a href="{url}"{attrs} aria-label="{esc(name)} · {action_label}{L(" (새 탭)"," (new tab)") if new_tab else ""}">{action_label} <span aria-hidden="true">↗</span></a>' if url else ''
-            body+=f'<article class="credential-row"><div class="credential-meta"><span class="credential-kind">{kind}</span><time datetime="{date}">{date.replace("-",".")}</time></div><div class="credential-copy"><h3>{name}</h3><p>{issuer}</p></div>{action}</article>'
+            date_markup=f'<time datetime="{date}">{date.replace("-",".")}</time>' if date else ''
+            body+=f'<article class="credential-row"><div class="credential-meta"><span class="credential-kind">{kind}</span>{date_markup}</div><div class="credential-copy"><h3>{name}</h3><p>{issuer}</p></div>{action}</article>'
         body+=f'''</div></section><section class="contact contact-refresh section-wrap" id="contact" aria-labelledby="contact-title">
 <div class="contact-intro"><h2 id="contact-title">Let’s talk.</h2><p class="contact-invitation">{L('함께 만들고 싶은 것이 있다면,<br>편하게 이야기해요.','Have something in mind?<br>I’d love to hear about it.')}</p><p class="contact-context">{L('AI 연구와 서비스 개발,<br>그리고 함께할 기회에 관해.','About AI research, software,<br>and opportunities to work together.')}</p></div>
 <div class="contact-letter"><div class="letter-top"><div class="letter-recipient"><span>{L('받는 사람','To')}</span><strong>{L('박지우','Jiwoo Park')}</strong><small>AI / ML Developer</small></div><div class="letter-stamp" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M12 29 53 12 36 53 29 35 12 29Z"/><path d="m29 35 24-23M29 35l-4 11 11 7"/></svg><span>JIWOO</span></div></div>
