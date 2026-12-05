@@ -5,6 +5,7 @@ import html
 import hashlib
 import importlib.util
 from etri_project import render_etri
+from aligner_project import render_aligner
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('site_content', ROOT / 'content/site_content.py')
@@ -14,8 +15,15 @@ BASE = 'https://jiwoo1105.github.io/jiwoo-portfolio/'
 etri_spec = importlib.util.spec_from_file_location('etri_content', ROOT / 'content/etri_content.py')
 etri = importlib.util.module_from_spec(etri_spec)
 etri_spec.loader.exec_module(etri)
+aligner_spec = importlib.util.spec_from_file_location('aligner_content', ROOT / 'content/aligner_content.py')
+aligner = importlib.util.module_from_spec(aligner_spec)
+aligner_spec.loader.exec_module(aligner)
 PROJECTS = [etri.PROJECT, *content.PROJECTS]
+# The capstone mask aligner sits right after Danzzan.
+PROJECTS.insert(next(i for i, p in enumerate(PROJECTS) if p['slug'] == 'danzzan') + 1, aligner.PROJECT)
 content.SUMMARIES['etri-music'] = etri.SUMMARY
+content.SUMMARIES['mask-aligner'] = aligner.SUMMARY
+content.CAPSTONE_AWARDS['mask-aligner'] = aligner.AWARD
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -40,7 +48,7 @@ def render(lang, slug=None):
     language_links = (f'<span lang="ko" aria-current="page">KO</span><a data-language-link href="{alternate}" lang="en" hreflang="en" aria-label="View this page in English">EN</a>' if lang=='ko' else f'<a data-language-link href="{alternate}" lang="ko" hreflang="ko" aria-label="이 페이지를 한국어로 보기">KO</a><span lang="en" aria-current="page">EN</span>')
     companion_script = f'<script type="module" src="{asset}companion-loader.js"></script>' if not project else ''
     showcase_script = f'<script src="{asset}motion-showcase.js" defer></script>' if project and project.get('showcase') else ''
-    etri_css = f'<link rel="stylesheet" href="{asset}etri.css?v={version("etri.css")}">' if not project or project.get("etri") else ""
+    etri_css = (f'<link rel="stylesheet" href="{asset}aligner.css?v={version("aligner.css")}">' if not project or project.get("aligner") else '') + f'<link rel="stylesheet" href="{asset}etri.css?v={version("etri.css")}">' if not project or project.get("etri") or project.get("aligner") else ""
     head = f'''<!doctype html>
 <html lang="{lang}" data-theme="light" translate="no"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -166,7 +174,8 @@ def render(lang, slug=None):
     def capstone_badge(p):
         award=content.CAPSTONE_AWARDS.get(p['slug'])
         if not award: return ''
-        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{L("SW중심대학사업단", "SW-Centered University Program")} · <strong>{t(award)}</strong></span></p>'
+        issuer=t(award['issuer']) if award.get('issuer') else L("SW중심대학사업단", "SW-Centered University Program")
+        return f'<p class="capstone-badge"><span aria-hidden="true">✦</span><span>{issuer} · <strong>{t(award)}</strong></span></p>'
 
     def card(p, featured=True):
         url=f'projects/{p["slug"]}.html'
@@ -196,6 +205,9 @@ def render(lang, slug=None):
 <section class="work section-wrap" id="work" aria-labelledby="work-title"><div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2><p>{L('직접 만들고, 실험하고, 운영했습니다.','Built, tested, and put to work.')}</p></div><button class="work-motion-toggle" type="button" data-motion-toggle aria-pressed="false"><span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">{L('애니메이션 멈추기','Pause motion')}</span></button></div><div class="featured-work">''' + ''.join(card(p) for p in PROJECTS[:5]) + f'''</div><div class="other-work"><div class="section-heading other-work-heading"><div><h2>{L('다른 프로젝트','Other projects')}</h2><p>{L('호기심이 이어진 곳들.','Where curiosity led next.')}</p></div></div><div class="other-project-grid">''' + ''.join(card(p,False) for p in PROJECTS[5:]) + f'''</div></div><a class="text-link github-work" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer">{L('GitHub에서 더 보기','Explore more on GitHub')} ↗</a></section>
 <section class="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div class="section-heading credentials-heading"><div><h2 id="credentials-title">{L('수상·자격·교육','Awards & credentials')}</h2><p>{L('함께 만든 성과, 꾸준히 쌓아온 배움.','Team achievements and continued learning.')}</p></div></div><div class="credential-list">'''
         rows=[
+            ('2026-12-03',L('팀 수상','Team award'),L('AI 비전 기반 통합 노광공정 시스템 · 은상','AI vision-based integrated lithography system · Silver Award'),
+             L('단국대학교 공과대학 · 2026 캡스톤디자인(종합설계) 경진대회 · autoalign 팀','Dankook University College of Engineering · 2026 Capstone Design Competition · Team autoalign'),
+             'projects/mask-aligner.html',L('프로젝트 보기','View project'),False),
             ('2026-11-27',L('팀 수상','Team award'),L('로봇학습데이터 구축 파이프라인 · 장려상','Robot Learning Data Pipeline · Encouragement Award'),
              L('SW중심대학사업단 · 2026년 캡스톤페스티벌','SW-Centered University Program · 2026 Capstone Festival'),
              'projects/video-motion.html',L('프로젝트 보기','View project'),False),
@@ -214,9 +226,9 @@ def render(lang, slug=None):
              asset+'aws-agentic-ai.pdf',L('수료증','Certificate'),True),
             ('2026-07-22',L('교육 수료','Course completed'),'Generative AI Essentials on AWS','Amazon Web Services',
              asset+'aws-generative-ai.pdf',L('수료증','Certificate'),True)]
-        groups=[('awards',L('수상','Awards'),[rows[1],rows[0],rows[3]]),
-                ('qualifications',L('자격','Qualifications'),[rows[4]]),
-                ('education',L('교육','Education'),[rows[2],rows[5],rows[6]])]
+        groups=[('awards',L('수상','Awards'),[rows[0],rows[2],rows[1],rows[4]]),
+                ('qualifications',L('자격','Qualifications'),[rows[5]]),
+                ('education',L('교육','Education'),[rows[3],rows[6],rows[7]])]
         for group_id,group_title,entries in groups:
             body+=f'<section class="credential-group" aria-labelledby="{group_id}-title"><h3 id="{group_id}-title" class="credential-group-title">{group_title}</h3>'
             for date,kind,name,issuer,url,action_label,new_tab in entries:
@@ -242,12 +254,15 @@ def render(lang, slug=None):
 <a class="contact-github" href="https://github.com/jiwoo1105" target="_blank" rel="noopener noreferrer"><span><strong>GitHub</strong><span>@jiwoo1105</span></span><span class="github-cta">{L('코드 살펴보기','Explore the code')} <span aria-hidden="true">↗</span></span></a></div></section>'''
     else:
         p=project
-        demo_link=f'<a href="#demo">{L("영상으로 보기","Watch the demo")} ↓</a>' if p.get('showcase') or p.get('etri') else ''
+        demo_link=f'<a href="#demo">{L("영상으로 보기","Watch the demo")} ↓</a>' if p.get('showcase') or p.get('etri') or p.get('aligner') else ''
         body=f'<section class="case-header section-wrap"><a href="{home}#work" class="back-link">← {L("모든 프로젝트","All projects")}</a><div class="case-heading-meta"><span>{t(p["category"])}</span><span>{t(p["period"])}</span></div><h1 class="case-title editorial-title">{t(p["title"])}</h1>{capstone_badge(p)}<p class="case-subtitle">{t(p["subtitle"])}</p><div class="case-hero-links">{demo_link}{external(L("프로젝트 코드","Project code"),p["repo"])}<a href="#problem">{L("나의 기여 살펴보기","Explore my contribution")} ↓</a></div></section>'
         if p.get('affiliation'):
             body+=f'<div class="case-affiliation section-wrap">{affiliation(p)}</div>'
         if p.get('etri'):
             body+=render_etri(lang, asset, etri.STAGES, ROOT)
+        elif p.get('aligner'):
+            body+=render_aligner(lang, asset, aligner.STAGES)
+            body+=f'<div class="motion-facts section-wrap"><div class="case-summary-panel"><h2>{L("프로젝트 한눈에 보기","At a glance")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
         elif p.get('showcase'):
             body+=showcase(p)
             body+=f'<div class="motion-facts section-wrap"><div class="case-summary-panel"><h2>{L("실험 범위와 나의 역할","Scope & my contribution")}</h2><p>{t(p["context"])}</p>'+facts(p)+'</div></div>'
@@ -278,7 +293,7 @@ def render(lang, slug=None):
             if s.get('details'):
                 body+=f'<details class="case-disclosure" id="{s['details'].get('id',s['id']+'-details')}"><summary>{t(s["details"]["label"])}</summary>'+''.join(f'<p>{t(v)}</p>' for v in s['details']['paragraphs'])+'</details>'
             if s.get('stats'):body+=stats(s['stats'])
-            if s.get('image'):body+=f'<figure class="evidence-figure {s.get("image_class", "")}"><img src="{asset}{s["image"]}" alt="{esc(t(s["image_alt"]))}" loading="lazy"><figcaption>{t(s["image_alt"])}</figcaption></figure>'
+            if s.get('image'):body+=f'<figure class="evidence-figure {s.get("image_class", "")}"><img src="{asset}{s.get("image_en", s["image"]) if lang=="en" else s["image"]}" alt="{esc(t(s["image_alt"]))}" loading="lazy"><figcaption>{t(s["image_alt"])}</figcaption></figure>'
             if s.get('note'):body+=f'<p class="case-note">{t(s["note"])}</p>'
             body+='</div></section>'
         body+=f'<section class="case-block" id="sources"><h2>{L("코드와 근거","Code & evidence")}</h2><div class="case-text"><h3>{L("구현과 판단의 근거를 함께 남깁니다.","The implementation and the evidence behind it.")}</h3><p>{p["stack"]}</p><div class="case-links">'+''.join(external(label,url) for label,url in p['links'])+f'</div><p class="source-note">{t(p["review_note"]) if p.get("review_note") else L("2026.11.03 검토 · 개인 기여와 팀 성과, 완료한 실험과 진행 중인 연구를 구분했습니다.","Reviewed 3 November 2026 · Personal contributions, team outcomes, completed experiments, and ongoing research are distinguished.")}</p></div></section></div></div>'

@@ -1,0 +1,8 @@
+/* Mask aligner case study: side-by-side HMI + rig clips (16:9) and still evidence. */
+#mask-aligner .preview-media{aspect-ratio:16/9;background:#090c11}
+#mask-aligner .preview-media video{object-fit:contain}
+.home #mask-aligner .project-visual{display:block;aspect-ratio:auto;align-self:center;background:none}
+.home #mask-aligner .project-visual figcaption{text-align:left;margin-top:12px}
+.aligner-still>a{display:block;background:#090c11}
+.aligner-still img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.aligner-project .etri-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
